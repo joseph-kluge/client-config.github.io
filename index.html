@@ -1641,10 +1641,6 @@ body.dragging .content>section.card{padding-bottom:0}
 .rev.rev--col>.rev__top>div:first-child{flex:1;min-width:0;display:flex;flex-direction:column;gap:var(--ems-gap-xs)}
 .rev .pop__act{margin-left:auto;flex:none}
 .rev>.pop__act,.rev>.btn{flex:none}
-/* cards are containers, not controls: no color change when the pointer passes over them */
-.card:hover:not(:focus-within){background:var(--ems-surface-neutral-default);box-shadow:var(--ems-fx-neutral-default-frosted-raised-glowing);--ems-field-label-halo:var(--ems-surface-neutral-page)}
-.card:hover:not(:focus-within) .card--nested:not(:focus-within),.card--nested:hover:not(:focus-within){background:var(--ems-surface-neutral-default);box-shadow:var(--ems-fx-neutral-default-frosted-raised-glowing)}
-.content>section.card.is-stuck:hover:not(:focus-within)>.card__head{background:var(--ems-surface-neutral-default)}
 .content>section.card:hover:not(.is-stuck):not(:focus-within)>.card__head{background:transparent}
 
 /* sticky block header: no fill or blur at rest, so no band; frosted default only while it overlaps content, with no divider */
@@ -1792,6 +1788,109 @@ button.note:hover .note__go{color:var(--ems-icon-default)}
 .tag--add{background:var(--ems-surface-success-subtle);color:var(--ems-text-success-default)}
 .tag--del{background:var(--ems-surface-error-subtle);color:var(--ems-text-error-default)}
 .tag--chg{background:var(--ems-surface-warning-subtle);color:var(--ems-text-warning-default)}
+
+/* ===== v11 ===== */
+:root{--proto-h:0px}
+.proto{display:none!important}
+/* sticky block heading: frost lives on a layer that fades in, so nothing toggles mid-scroll */
+.content>section.card>.card__head{isolation:isolate}
+.content>section.card>.card__head::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;background:var(--ems-surface-neutral-default);backdrop-filter:var(--ems-fx-frosted);-webkit-backdrop-filter:var(--ems-fx-frosted);opacity:0;transition:opacity var(--ems-motion-duration-fast) var(--ems-motion-easing)}
+.content>section.card.is-stuck>.card__head::before{opacity:1}
+.content>section.card.is-stuck:hover>.card__head::before,.content>section.card.is-stuck:focus-within>.card__head::before{background:var(--ems-surface-neutral-elevated)}
+.content>section.card:not(.is-stuck)>.card__head,.content>section.card.is-stuck>.card__head,.content>section.card.is-stuck:hover>.card__head,.content>section.card.is-stuck:hover:not(:focus-within)>.card__head,.content>section.card:hover>.card__head,.content>section.card:focus-within>.card__head{background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+/* header: title, key values and actions on a grid; actions keep their top-right spot */
+.ph__row{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"t k e";align-items:start;gap:var(--ems-gap-md) var(--ems-gap-xl)}
+.ph__title{grid-area:t;min-height:var(--ems-size-control-md)}
+.ph__kvs{grid-area:k;justify-self:start;align-self:center}
+.ph__end{grid-area:e;justify-self:end;align-self:start;margin:0!important}
+.ph__row.ph--stack{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"t e" "k k"}
+.ph__kvs.measure{flex-wrap:nowrap;width:max-content;white-space:nowrap}
+.ph__kvs>.kv.kv--first{border-left:0;padding-left:0}
+.kv__btn{display:inline-flex;align-items:center;gap:var(--ems-gap-xxs)}
+.kv__btn .ico{width:16px;height:16px;font-size:16px;color:currentColor}
+.btn--sm{height:28px;padding:0 var(--ems-padding-md)}
+/* messages with weight */
+.ph-wrap--note .msg.brand{background:var(--ems-surface-neutral-strong);border-color:transparent;color:var(--ems-text-on-strong);box-shadow:var(--ems-fx-neutral-subtle-raised)}
+.ph-wrap--note .msg.brand .ico{color:currentColor}
+.msg--strong{background:var(--ems-surface-warning-strong);border-color:transparent;color:var(--ems-text-warning-on-strong);box-shadow:var(--ems-fx-neutral-subtle-raised)}
+.msg--strong .ico{color:currentColor}
+button.msg--strong{cursor:pointer;align-self:center;text-align:left}
+button.msg--strong:hover{background:var(--ems-surface-warning-stronger)}
+/* buttons */
+.btn[disabled],.btn--raised[disabled]{border-color:transparent!important;border-width:var(--ems-border-width-default)}
+.tipwrap{display:inline-flex}
+.modal{top:50%!important;left:50%;transform:translate(-50%,-50%)!important;max-height:calc(100vh - 48px)}
+.modal__body{max-height:min(64vh,calc(100vh - 220px))}
+/* settings menu in the sidebar */
+.menu--set{min-width:200px}
+.menu--set .menu__h{padding:var(--ems-padding-xs) var(--ems-padding-md) 0;color:var(--ems-text-muted);font-size:12px;font-family:var(--ems-font-family-geist)}
+.menu--set .menu__s{padding:var(--ems-padding-xxs) var(--ems-padding-md) var(--ems-padding-xs);font-weight:700}
+/* name and value belong together */
+.frow--pair>.frow__main{border-left:2px solid var(--ems-border-primary-subtle);padding-left:var(--ems-padding-md);border-radius:var(--ems-corner-xxs)}
+/* review cards: compact, with the actions inline on wide screens */
+.rc-list{container-type:inline-size}
+.rc{display:grid!important;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"title chips" "cmp cmp" "by acts";gap:var(--ems-gap-md) var(--ems-gap-lg);align-items:center;padding:var(--ems-padding-lg)}
+.rc__title{grid-area:title;display:flex;flex-direction:column;gap:var(--ems-gap-xxs);min-width:0}
+.rc__chips{grid-area:chips;justify-self:end}
+.rc__cmp{grid-area:cmp;display:flex;flex-direction:column;gap:var(--ems-gap-md);min-width:0}
+.rc__by{grid-area:by;color:var(--ems-text-muted)}
+.rc__acts{grid-area:acts;display:flex;gap:var(--ems-gap-sm);justify-content:flex-end;flex-wrap:wrap}
+@container (min-width:900px){.rc{grid-template-columns:minmax(200px,260px) minmax(0,1fr) auto;grid-template-areas:"title cmp acts" "by cmp acts"}.rc__chips{display:none}.rc__title{align-self:end}.rc__by{align-self:start}}
+.cmp2{display:flex;align-items:stretch;gap:var(--ems-gap-sm)}
+.cmp2__c{flex:1;min-width:0;display:flex;flex-direction:column;gap:var(--ems-gap-xs);padding:var(--ems-padding-md);border-radius:var(--ems-corner-xs);border:var(--ems-border-width-default) solid var(--ems-border-neutral-subtle);color:var(--ems-text-muted);overflow-wrap:anywhere}
+.cmp2__c.is-new{color:var(--ems-text-default);border-color:var(--ems-border-primary-subtle)}
+.cmp2__a{display:flex;align-items:center;color:var(--ems-icon-muted)}
+.cmp2__a .ico{color:currentColor}
+/* client review: a visible, step by step path */
+.ph-wrap--steps{padding-top:0;justify-content:center}
+.stepper--page{margin:0;justify-content:center;gap:var(--ems-gap-xl);flex-wrap:wrap}
+.step[aria-current='step']{color:var(--ems-text-default)}
+.content>section.card.rv-current{border-color:var(--ems-border-primary-default);box-shadow:var(--ems-fx-primary-subtle-raised)}
+.content>section.card.has-change{border-color:var(--ems-border-warning-strong)}
+.content>section.card.rv-current.has-change{border-color:var(--ems-border-primary-default)}
+.rv-count{color:var(--ems-text-muted);min-width:48px;text-align:center}
+.rc{grid-template-areas:"title title" "cmp cmp" "by acts"!important}
+@container (min-width:900px){.rc{grid-template-columns:minmax(200px,280px) minmax(0,1fr) auto!important;grid-template-areas:"title cmp acts" "by cmp acts"!important}}
+.rc__title .chips-inline{margin-top:var(--ems-gap-xs)}
+@container (min-width:900px){.rc__title{align-self:start!important}.rc__by{align-self:end!important}.rc__cmp,.rc__acts{align-self:center}}
+
+.ems-page-wrapper{overflow-anchor:none}
+
+/* ===== v12 ===== */
+/* current and proposed read as plain text, no boxes */
+.cmp2{gap:var(--ems-gap-md)}
+.cmp2__c{border:0!important;padding:0!important;border-radius:0}
+.cmp2__c.is-new{border:0!important}
+.cmp2__a{align-items:flex-end;padding-bottom:1px}
+/* the changes-to-review card asks for attention; the cards inside it keep their usual look */
+.card--attn{border-color:var(--ems-border-warning-subtle)!important}
+.card--attn>.card__head .t-sub{color:var(--ems-text-warning-default)}
+.rc__tl{display:flex;align-items:center;gap:var(--ems-gap-sm)}
+.rc__n{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;padding:0 var(--ems-padding-xs);border-radius:var(--ems-corner-max);background:var(--ems-surface-warning-subtle);color:var(--ems-text-warning-default);font-size:12px;font-weight:700;flex:none;font-family:var(--ems-font-family-geist);font-feature-settings:normal}
+.fr__group .rc__n{background:var(--ems-surface-neutral-elevated);color:var(--ems-text-muted)}
+/* header actions: centered when the header is one row, pinned top right when it is two */
+.ph__row:not(.ph--stack) .ph__title,.ph__row:not(.ph--stack) .ph__end,.ph__row:not(.ph--stack) .ph__kvs{align-self:center}
+/* landing tabs stay centered in the page column at any width */
+.ctabs{margin-left:auto!important;margin-right:auto!important;justify-content:center}
+/* exact changes in the revision log */
+.dchg-list{display:flex;flex-direction:column;gap:var(--ems-gap-md)}
+.dchg{display:flex;flex-direction:column;gap:var(--ems-gap-xxs);overflow-wrap:anywhere}
+.dchg__v{display:flex;flex-wrap:wrap;gap:var(--ems-gap-xs) var(--ems-gap-sm);align-items:baseline}
+.dchg s{color:var(--ems-text-muted);text-decoration:line-through;text-decoration-thickness:1.5px}
+/* many steps: only the current one is labeled */
+.stepper--compact{gap:var(--ems-gap-md)}
+.step--gap{color:var(--ems-text-muted);font-weight:700}
+
+.card--attn>.card__head .t-sub{display:inline-flex;align-items:center;gap:var(--ems-gap-sm)}
+.card--attn>.card__head .t-sub .ico{color:currentColor;font-variation-settings:'FILL' 0,'GRAD' 0,'opsz' 24,'wght' 400}
+.ph-wrap--note .msg.brand{backdrop-filter:var(--ems-fx-frosted);-webkit-backdrop-filter:var(--ems-fx-frosted)}
+
+/* the client-change control sits right under the field it belongs to; the space goes below it */
+.frow__main>.prop{margin-top:calc(-1 * var(--ems-gap-lg) + var(--ems-gap-xs));margin-bottom:var(--ems-gap-sm)}
+.kv>.prop{margin-top:var(--ems-gap-xxs);margin-bottom:var(--ems-gap-sm)}
+
+.btn--flat.s-success:hover{background:var(--ems-surface-success-subtle);color:var(--ems-text-success-default);box-shadow:var(--ems-fx-neutral-default-raised)}
+.btn--flat.s-success:hover .ico{color:currentColor}
 
 </style>
 </head>
@@ -2035,8 +2134,8 @@ function seedClients() {
   info.find(f => f.label === 'Business office phone').pending = { value:'410-749-3099', by:'Ginger Phippin', at:'12/08/2026' };
   const ct = hebron.sections[1];
   ct.pending = { rows: ct.rows.map(r => ({ ...r })).concat([{ id:nid('r'), name:'Sam Bell', title:'Treasurer', phone:'P: (410) 726-0631', cell:'', email:'sbell@hebronvfd.example', role:'' }]), by:'Ginger Phippin', at:'12/08/2026' };
-  hebron.rev = 2; hebron.confirmed = '03/02/2026';
-  hebron.revs = [{ n:1, at:'08/26/2026', by:'Caitlin Flood', kind:'Created', note:'Specs draft created', changes:['Client information, contacts, payers, policies and facilities added'], requestedBy:'EMS|MC onboarding', approvedBy:'Caitlin Flood' }, { n:2, at:'10/21/2026', by:'Caitlin Flood', kind:'Published', note:'Added the membership note', changes:['Membership program: text changed', 'Membership program: face sheet note added'], requestedBy:'Loretta Wagner', approvedBy:'Caitlin Flood' }];
+  hebron.rev = 2; hebron.confirmed = '03/02/2026'; hebron.sections.find(x => x.tpl === 'facilities').clientEdit = true;
+  hebron.revs = [{ n:1, at:'08/26/2026', by:'Caitlin Flood', kind:'Created', note:'Specs draft created', changes:['Client information, contacts, payers, policies and facilities added'], details:[{ block:'Whole spec', label:'Initial draft', op:'added', to:'Client information, contacts, payers, policies and facilities' }], requestedBy:'EMS|MC onboarding', approvedBy:'Caitlin Flood' }, { n:2, at:'10/21/2026', by:'Caitlin Flood', kind:'Published', note:'Added the membership note', changes:['Membership program: text changed', 'Membership program: face sheet note added'], details:[{ block:'Membership program', label:'Membership note', from:'Membership is noted by the client on the application only.', to:'Membership is noted after the copy of the face sheet.' }, { block:'Client information', label:'Membership', from:'No', to:'Yes' }], requestedBy:'Loretta Wagner', approvedBy:'Caitlin Flood' }];
   const mi = hebron.sections.findIndex(x => x.tpl === 'membership'), di = hebron.sections.findIndex(x => x.tpl === 'doatnt');
   const f2 = Object.assign(makeGeneric('g-image'), { title:'Membership payor order', src:FLOW2, alt:'Flow chart: check if the patient is a member, then bill insurance, then No Invoice - Subscriber, then Bill Patient', caption:'How payors are ordered when a patient is a member' });
   const f1 = Object.assign(makeGeneric('g-image'), { title:'DOA billing decision flow', src:FLOW1, alt:'Flow chart: when the patient is pronounced deceased decides whether the trip is cancelled, billed as DOA transport, or billed at the full level of service', caption:'Which charge applies, based on when the patient is pronounced deceased' });
@@ -2169,6 +2268,29 @@ function sectionChanges(o, s) {
   if (sig(o.extras) !== sig(s.extras)) parts.push('elements changed');
   return parts.join(', ');
 }
+const rowText = (cols, r) => cols.map(x => r[x.k]).filter(Boolean).join(', ');
+function tableChanges(cols, a, b) {
+  const A = new Map(a.map(r => [r.id, r])), out = [];
+  b.forEach(r => { const o = A.get(r.id); if (!o) out.push({ label:'Row', op:'added', to:rowText(cols, r) }); else cols.forEach(x => { if (o[x.k] !== r[x.k]) out.push({ label:`${o[cols[0].k] || 'Row'} \u00b7 ${x.l}`, from:o[x.k], to:r[x.k] }); }); });
+  a.forEach(r => { if (!b.some(x => x.id === r.id)) out.push({ label:'Row', op:'removed', from:rowText(cols, r) }); });
+  return out;
+}
+function diffDetails(a, b) {
+  const A = new Map(a.map(x => [x.id, x])), B = new Map(b.map(x => [x.id, x])), out = [];
+  b.forEach(sc => {
+    const o = A.get(sc.id), t = sc.title || 'Block'; if (!o) { out.push({ block:t, label:'Block', op:'added', to:'Added to the spec' }); return; }
+    if (sc.kind === 'fields') { sc.fields.forEach(f => { const x = o.fields.find(y => y.id === f.id); if (!x) out.push({ block:t, label:f.label, op:'added', to:f.value }); else { if (x.label !== f.label) out.push({ block:t, label:'Field name', from:x.label, to:f.label }); if (x.value !== f.value) out.push({ block:t, label:f.label, from:x.value, to:f.value }); } }); o.fields.forEach(x => { if (!sc.fields.some(f => f.id === x.id)) out.push({ block:t, label:x.label, op:'removed', from:x.value }); }); }
+    if (sc.kind === 'group') { sc.children.forEach(p => { const x = o.children.find(y => y.id === p.id); if (!x) out.push({ block:t, label:p.title, op:'added', to:textOf(p.body) }); else { if (x.title !== p.title) out.push({ block:t, label:'Policy name', from:x.title, to:p.title }); if (x.body !== p.body) out.push({ block:t, label:p.title, from:textOf(x.body), to:textOf(p.body) }); } }); o.children.forEach(x => { if (!sc.children.some(p => p.id === x.id)) out.push({ block:t, label:x.title, op:'removed', from:textOf(x.body) }); }); }
+    if (sc.kind === 'text' && o.body !== sc.body) out.push({ block:t, label:'Text', from:textOf(o.body), to:textOf(sc.body) });
+    if (sc.kind === 'table') tableChanges(sc.cols, o.rows, sc.rows).forEach(x => out.push({ block:t, ...x }));
+    if ((sc.kind === 'image' || sc.kind === 'divider') && (o.title !== sc.title || o.caption !== sc.caption || o.src !== sc.src)) out.push({ block:t, label:sc.kind === 'image' ? 'Image' : 'Label', from:o.title !== sc.title ? o.title : '', to:o.src !== sc.src ? 'Image replaced' : sc.title });
+    if (sig(o.extras) !== sig(sc.extras)) out.push({ block:t, label:'Added elements', from:`${(o.extras || []).length}`, to:`${(sc.extras || []).length}` });
+  });
+  a.forEach(sc => { if (!B.has(sc.id)) out.push({ block:sc.title || 'Block', label:'Block', op:'removed', from:'Removed from the spec' }); });
+  if (JSON.stringify(b.filter(x => A.has(x.id)).map(x => x.id)) !== JSON.stringify(a.filter(x => B.has(x.id)).map(x => x.id))) out.push({ block:'Order', label:'Blocks', from:'Previous order', to:'Reordered' });
+  return out;
+}
+const detailsHtml = list => `<div class="dchg-list">${list.map(d => `<div class="dchg"><span class="t-bold">${esc([d.block, d.label].filter(Boolean).join(' \u00b7 '))}</span>${d.op === 'added' ? `<span class="dchg__v"><span class="tag tag--add">Added</span> ${esc(d.to || '')}</span>` : d.op === 'removed' ? `<span class="dchg__v"><span class="tag tag--del">Removed</span> <s>${esc(d.from || '')}</s></span>` : `<span class="dchg__v">${d.from ? `<s>${esc(d.from)}</s>` : '<span class="muted">Empty</span>'} <span>${esc(d.to || '')}</span></span>`}</div>`).join('')}</div>`;
 function diffSummary(a, b) {
   const A = new Map(a.map(s => [s.id, s])), B = new Map(b.map(s => [s.id, s])), out = [];
   b.forEach(s => { if (!A.has(s.id)) out.push(`Added ${s.title || 'a block'}`); }); a.forEach(s => { if (!B.has(s.id)) out.push(`Removed ${s.title || 'a block'}`); });
@@ -2267,15 +2389,14 @@ function cloneSection(src, c = client()) {
 }
 
 /* ---------- app sidebar + header ---------- */
-const collapsed = () => S.view === 'spec' || S.appCollapsed || narrow.matches;
+const collapsed = () => true;
+const settingsMenu = () => `<div class="menu menu--set" role="menu" data-for="settings" data-pos="right"><p class="menu__h">Prototype</p><p class="menu__s">View as</p>${[['biller', 'Biller'], ['client', 'Client'], ['specialist', 'Specialist'], ['senior', 'Senior specialist']].map(([v, l]) => `<button type="button" role="menuitemradio" aria-checked="${S.role === v}" data-act="role" data-v="${v}">${S.role === v ? ico('check') : '<span class="ico"></span>'}<span>${l}</span></button>`).join('')}</div>`;
 function renderSidebar() {
-  const col = collapsed();
   const item = (icon, label, o = {}) => `<button type="button" class="nav-item" ${o.current ? 'aria-current="page"' : ''} data-act="${o.act || 'stub'}" data-tip="${esc(label)}" data-tip-side="right" aria-label="${esc(label)}">${ico(icon, o.current ? 'ico--fill' : '')}<span>${esc(label)}</span></button>`;
   $('#sidebar').innerHTML = `<div class="sb-top"><div class="sb-brand"><div class="wm-product">EMS<b>ight</b></div><div class="wm-emsmc">EMS<i>|</i>MC</div></div><div class="sb-icon" aria-hidden="true"></div>
-    <nav class="sb-items" aria-label="App navigation">${item('dashboard', 'Dashboard')}${item('description', 'Client specs', { current:true, act:'go-list' })}</nav></div>
-    <div class="sb-footer"><div class="grp">${btn('Theme', { fab:true, icon:'contrast', act:'theme', side:'right' })}${btn('Settings', { fab:true, icon:'settings', act:'stub', side:'right' })}${btn('Sign out', { fab:true, icon:'logout', act:'stub', side:'right' })}</div>
-    ${S.view === 'spec' ? '' : btn(col ? 'Expand sidebar' : 'Collapse sidebar', { fab:true, icon:col ? 'left_panel_open' : 'left_panel_close', act:'toggle-app', side:'right' })}</div>`;
-  document.documentElement.dataset.sidebar = col ? 'collapsed' : 'expanded';
+    <nav class="sb-items" aria-label="App navigation">${item('description', 'Client specs', { current:true, act:'go-list' })}</nav></div>
+    <div class="sb-footer"><div class="grp">${btn('Theme', { fab:true, icon:'contrast', act:'theme', side:'right' })}${btn('Settings', { fab:true, icon:'settings', act:'menu', data:{ id:'settings' }, side:'right' })}${btn('Sign out', { fab:true, icon:'logout', act:'stub', side:'right' })}</div></div>${S.menu === 'settings' ? settingsMenu() : ''}`;
+  document.documentElement.dataset.sidebar = 'collapsed';
 }
 function crumbs() {
   if (S.view === 'new') return `<a data-act="go-list" tabindex="0" role="link">Client specs</a>${ico('chevron_right')}<span class="cur">Add client spec</span>`;
@@ -2283,18 +2404,27 @@ function crumbs() {
   return `<a data-act="go-list" tabindex="0" role="link">Client specs</a>${ico('chevron_right')}<span class="cur">${esc(client().name)}</span>`;
 }
 function renderHeader() {
-  let ph = '', note = '';
+  let ph = '', note = '', steps = '';
   if (S.view === 'spec') {
     const c = client(), ed = isSpec();
     const send = isSenior() && !S.edit ? btn('Send for review', { fab:true, icon:'send', act:'send-open', id:'btn-send', side:'end' }) : '';
     const edit = !S.edit && (ed || S.role === 'client') ? btn(ed ? 'Edit client spec' : 'Edit contact details', { fab:true, icon:'edit', act:'edit-start', id:'btn-edit', side:'end' }) : '';
-    const drafted = ed && c.draft && !S.edit ? `<button type="button" class="chip info chip--btn" data-act="edit-start">Draft saved. Continue</button>` : (S.role === 'client' && c.clientDraft && !S.edit ? `<button type="button" class="chip info chip--btn" data-act="edit-start">Draft saved. Continue</button>` : '');
+    const drafted = ed && c.draft && !S.edit ? `${chip('info', 'Draft')}${btn('Continue editing', { type:'raised', icon:'edit', act:'edit-start', cls:'btn--sm' })}` : '';
     ph = `<div class="ph-wrap"><section class="ph" aria-labelledby="ph-t"><div class="ph__row"><div class="ph__title"><h1 class="t-heading" id="ph-t">${esc(c.name)}</h1>${c.status !== 'Active' ? chip('', c.status) : ''}${c.review ? chip('info', 'In review with client') : ''}${drafted}</div>
-      <div class="ph__meta"><div class="ph__kvs">${kvh('State', STATES[c.state])}${kvh('Pod', c.pod)}<div class="kv kv--h"><span class="kv__k">Revision</span><button type="button" class="kv__v kv__btn" data-act="revs-open" data-tip="See revision history">${c.rev || 'None yet'}</button></div>${kvh('Revised', c.updated)}${kvh('By', c.by)}</div><div class="ph__end">${edit}${send}</div></div></div></section></div>`;
+      <div class="ph__kvs">${kvh('State', STATES[c.state])}${kvh('Pod', c.pod)}<div class="kv kv--h"><span class="kv__k">Revision</span><button type="button" class="kv__v kv__btn" data-act="revs-open" data-tip="See revision history">${c.rev || 'None yet'}${ico('chevron_right')}</button></div>${kvh('Revised', c.updated)}${kvh('By', c.by)}</div><div class="ph__end">${edit}${send}</div></div></section></div>`;
   }
-  if (S.edit) note = `<div class="ph-wrap ph-wrap--note"><div class="msg brand" role="status">${ico('edit')}<span>${isSenior() ? `Editing ${esc(client().name)}. Changes aren\u2019t published yet.` : isSpec() ? `Editing ${esc(client().name)}. A senior reviews your changes before they publish.` : 'Editing contact details. EMS|MC reviews changes before they apply.'}</span></div></div>`;
+  if (S.edit) note = `<div class="ph-wrap ph-wrap--note"><div class="msg brand" role="status">${ico('edit')}<span>${isSenior() ? `Editing ${esc(client().name)}. Changes aren\u2019t published yet.` : isSpec() ? `Editing ${esc(client().name)}. A senior reviews your changes before they publish.` : 'Reviewing your spec. EMS|MC checks your changes before they apply.'}</span></div></div>`;
+  if (S.edit && S.role === 'client') steps = stepperHtml();
   const un = unreadCount(), bell = S.role === 'biller' ? '' : `<button type="button" class="btn btn--flat s-primary fab bell" data-act="notes-open" data-tip="Notifications" data-tip-side="end" aria-label="Notifications, ${un} unread">${ico('notifications', 'ico--md')}${un ? `<span class="badge bell__b">${un}</span>` : ''}</button>`;
-  $('#header').innerHTML = `<div class="navbar"><div class="crumbs" aria-label="Breadcrumb">${crumbs()}</div><div class="navbar__r">${bell}<button type="button" class="profile" data-act="stub" aria-label="${ME.name}, ${ROLE_LABEL[S.role]}"><span class="mono">${ME.ini}</span><span class="name">${ME.name}</span></button></div></div>${ph}${note}`;
+  $('#header').innerHTML = `<div class="navbar"><div class="crumbs" aria-label="Breadcrumb">${crumbs()}</div><div class="navbar__r">${bell}<button type="button" class="profile" data-act="stub" aria-label="${ME.name}, ${ROLE_LABEL[S.role]}"><span class="mono">${ME.ini}</span><span class="name">${ME.name}</span></button></div></div>${ph}${note}${steps}`;
+  layoutHeader();
+}
+function layoutHeader() {
+  const row = $('.ph__row'); if (!row) return; row.classList.remove('ph--stack');
+  const t = $('.ph__title', row), k = $('.ph__kvs', row), e = $('.ph__end', row); k.classList.add('measure');
+  const need = t.scrollWidth + k.scrollWidth + e.offsetWidth + 2 * 24, have = row.clientWidth - 32; k.classList.remove('measure');
+  row.classList.toggle('ph--stack', need > have);
+  const kids = [...k.children]; if (kids.length) kids.forEach(x => x.classList.toggle('kv--first', x.offsetLeft <= kids[0].offsetLeft + 1));
 }
 
 /* ---------- list page ---------- */
@@ -2305,18 +2435,18 @@ const clientsBody = () => {
     : `<div class="twrap"><table><thead><tr><th>Client</th><th>State</th><th>Status</th>${ed ? '<th>Confirmed by client</th>' : ''}<th>Last revised</th><th class="num">Blocks</th>${ed ? '<th class="act"><span class="sr-only">Actions</span></th>' : ''}</tr></thead><tbody>
     ${rows.map(c => `<tr class="row-open" tabindex="0" data-act="open" data-cid="${c.id}" aria-label="Open ${esc(c.name)}"><td>${esc(c.name)}</td><td>${esc(c.state)}</td><td><span class="cell-status ${c.status === 'Active' ? 'active' : ''}">${esc(c.status)}</span></td>${ed ? `<td>${conf(c)}</td>` : ''}<td>${esc(c.updated)}</td><td class="num">${c.sections.length}</td>${ed ? `<td class="act">${isStale(c) ? btn('Send a reminder to ' + c.name, { fab:true, icon:'notifications_active', act:'remind', data:{ cid:c.id }, cls:'row-act' }) : ''}</td>` : ''}</tr>`).join('')}</tbody></table></div>`;
 };
-function cardBox(id, title, head, tools, body, tag = 'section') {
+function cardBox(id, title, head, tools, body, tag = 'section', cls = '') {
   const open = !S.shut.has(id);
-  return `<${tag} class="card" ${tag === 'div' ? 'role="region"' : ''} aria-labelledby="${id}-t" id="${id}-card"><div class="card__head card__head--box"><h2 class="t-sub" id="${id}-t">${title}</h2>${btn((open ? 'Collapse ' : 'Expand ') + title, { fab:true, icon:open ? 'expand_more' : 'chevron_right', act:'card-toggle', data:{ id }, cls:'card-chev' })}<div class="card__tools">${head}${tools}</div></div><div class="collapse" data-open="${open}" data-card="${id}" ${open ? '' : 'inert'}><div class="collapse__in"><div class="card__body" id="${id}-body">${body}</div></div></div></${tag}>`;
+  return `<${tag} class="card ${cls}" ${tag === 'div' ? 'role="region"' : ''} aria-labelledby="${id}-t" id="${id}-card"><div class="card__head card__head--box"><h2 class="t-sub" id="${id}-t">${cls.includes('card--attn') ? ico('error', 'ico--md') : ''}${title}</h2>${btn((open ? 'Collapse ' : 'Expand ') + title, { fab:true, icon:open ? 'expand_more' : 'chevron_right', act:'card-toggle', data:{ id }, cls:'card-chev' })}<div class="card__tools">${head}${tools}</div></div><div class="collapse" data-open="${open}" data-card="${id}" ${open ? '' : 'inert'}><div class="collapse__in"><div class="card__body" id="${id}-body">${body}</div></div></div></${tag}>`;
 }
 function renderReviewTab() {
   const l = reviewItems('all'), sen = isSenior(), f = S.qFilter;
   const A = l.filter(e => sen ? modeOf(e.c, e.it) === 'decide' : e.it.type !== 'proposal'), B = l.filter(e => !A.includes(e));
   const nameA = sen ? 'To review' : 'Client changes', nameB = sen ? 'Waiting on others' : 'Your proposals';
   const chipB = (v, n, label, cls) => n ? `<button type="button" class="chip ${cls} chip--btn ${f === v ? 'is-on' : ''}" data-act="q-filter" data-v="${v}" aria-pressed="${f === v}" data-tip="${f === v ? 'Show everything' : 'Show only these'}">${n} ${label.toLowerCase()}</button>` : '';
-  const group = (name, list) => list.length ? `<section class="fr__group" aria-label="${name}"><h3 class="t-bold">${name}</h3><div class="rc-list">${list.map(e => reviewCard(e, { showClient:true })).join('')}</div></section>` : '';
+  const group = (name, list) => list.length ? `<section class="fr__group" aria-label="${name}"><h3 class="t-bold">${name}</h3><div class="rc-list">${list.map((e, i) => reviewCard(e, { showClient:true, n:i + 1 })).join('')}</div></section>` : '';
   const body = !l.length ? `<div class="empty"><p>Nothing to review right now.</p></div>` : (!f || f === 'mine' ? group(nameA, A) : '') + (!f || f === 'wait' ? group(nameB, B) : '');
-  return `<h1 class="t-heading page-title">Client specs</h1>${landTabs()}<div class="fr"><div class="fr__head"><h2 class="t-sub">For review</h2><div class="card__tools"><span class="chips-inline">${chipB('mine', A.length, nameA, 'warn')}${chipB('wait', B.length, nameB, '')}</span>${sen && A.length > 1 ? btn('Approve all ' + A.length, { type:'filled', state:'success', icon:'check', act:'review-all', data:{ scope:'all' }, id:'btn-queue' }) : ''}</div></div>${body}</div>`;
+  return `<h1 class="t-heading page-title">Client specs</h1>${landTabs()}<div class="fr"><div class="fr__head"><h2 class="t-sub">For review</h2><div class="card__tools">${sen && A.length > 1 ? btn('Approve all ' + A.length, { type:'raised', state:'success', icon:'check', act:'review-all', data:{ scope:'all' }, id:'btn-queue' }) : ''}</div></div>${body}</div>`;
 }
 function landTabs() {
   if (!isSpec()) return '';
@@ -2392,9 +2522,13 @@ function addTop() {
 }
 function addBlocksHtml() {
   const used = new Set(secs().map(s => s.tpl)), others = CLIENTS.filter(x => x.id !== S.cid), from = others.find(x => x.id === S.blockFrom) || null;
-  const row = (tpl, title, desc, fromId) => { const missIds = (REQUIRES[tpl] || []).filter(r => !used.has(r)), blocked = missIds.length > 0;
-    const need = blocked ? `<span class="t-small req">Add ${esc(missIds.map(r => (blockDef(r) || {}).title || r).join(' and '))} first. ${missIds.map(r => `<button type="button" class="lnk" data-act="add-blk" data-tpl="${r}" data-from="">Add it</button>`).join(' ')}</span>` : '';
-    return `<div class="lib-item ${blocked ? 'is-blocked' : ''}" ${blocked ? '' : `draggable="true" data-drag-tpl="${fromId ? 'cli' : 'blk'}|${tpl}${fromId ? '|' + fromId : ''}"`}>${ico('drag_indicator', 'grip')}<div><span class="t-bold">${esc(title)}</span><span class="muted t-small">${esc(desc)}</span>${need}</div>${btn('Add ' + title, { type:'raised', state:'neutral', fab:true, icon:'add', act:'add-blk', data:{ tpl, from:fromId || '' }, side:'left', disabled:blocked })}</div>`; };
+  const nm = r => (blockDef(r) || {}).title || r;
+  const row = (tpl, title, desc, fromId) => {
+    const miss = (REQUIRES[tpl] || []).filter(r => !used.has(r)), blocked = miss.length > 0;
+    const need = blocked ? `<span class="t-small req">${miss.map(r => `${esc(nm(r))} must be added first. <button type="button" class="lnk" data-act="add-blk" data-tpl="${r}" data-from="">+ Add</button>`).join(' ')}</span>` : '';
+    const add = btn('Add ' + title, { type:'raised', state:'neutral', fab:true, icon:'add', act:'add-blk', data:{ tpl, from:fromId || '' }, side:'right', disabled:blocked });
+    return `<div class="lib-item ${blocked ? 'is-blocked' : ''}" ${blocked ? '' : `draggable="true" data-drag-tpl="${fromId ? 'cli' : 'blk'}|${tpl}${fromId ? '|' + fromId : ''}"`}>${ico('drag_indicator', 'grip')}<div><span class="t-bold">${esc(title)}</span><span class="muted t-small">${esc(desc)}</span>${need}</div>${blocked ? `<span class="tipwrap" data-tip="${esc(miss.map(nm).join(' and '))} must be added first" data-tip-side="right">${add}</span>` : add}</div>`;
+  };
   if (!from) { const list = allBlocks().filter(b => !used.has(b.tpl)); return [...BLOCK_CATS, 'Your blocks'].map(cat => { const items = list.filter(b => (b.cat || 'Your blocks') === cat); const shut = S.catMin.has(cat); return items.length ? `<div class="lib-group"><p class="t-bold cat-p"><button type="button" class="cat-h" data-act="cat-toggle" data-v="${esc(cat)}" aria-expanded="${!shut}">${ico(shut ? 'chevron_right' : 'expand_more')}<span>${esc(cat)}</span><span class="muted">${items.length}</span></button></p><div class="subs" data-open="${!shut}" ${shut ? 'inert' : ''}><div class="subs__in">${items.map(b => row(b.tpl, b.title, b.desc)).join('')}</div></div></div>` : ''; }).join('') || `<p class="notice">Every building block is already on this spec.</p>`; }
   const items = from.sections.filter(sc => sc.tpl !== 'info' && !used.has(sc.tpl));
   return items.length ? `<div class="lib-group"><p class="t-bold">${esc(from.name)}</p>${items.map(sc => row(sc.tpl, sc.title, 'From ' + from.name, from.id)).join('')}</div>` : `<p class="notice">${esc(from.name)} has no blocks this spec doesn\u2019t already have.</p>`;
@@ -2445,7 +2579,7 @@ function fieldEdit(f) {
   const val = inputField({ id:'in-' + f.id, label:f.custom ? 'Value' : f.label, value:f.value, long:f.long ? 'sm' : false, hint, bind:`data-bind="${f.id}"`, sfx });
   const chg = f.pending && sp ? chipPop(f.id, 'Client change', '', { f, s:findFieldSec(f.id) }, 'field', f.id) : '';
   const del = sp && f.custom ? btn('Remove detail', { state:'danger', fab:true, icon:'delete', act:'fld-del', data:{ id:f.id } }) : '';
-  return `<div id="f-${f.id}" class="frow"><div class="frow__main">${label}${val}${chg}</div>${del}</div>`;
+  return `<div id="f-${f.id}" class="frow ${label ? 'frow--pair' : ''}"><div class="frow__main">${label}${val}${chg}</div>${del}</div>`;
 }
 function renderFields(s) {
   const groups = []; s.fields.forEach(f => { let g = groups.find(x => x.n === f.group && !!x.full === !!f.full); if (!g) groups.push(g = { n:f.group, full:!!f.full, f:[] }); g.f.push(f); });
@@ -2501,15 +2635,19 @@ function renderPolicy(p, s, idx) {
   const head = ed ? `<div class="frow__main">${inputField({ id:'pt-' + p.id, label:'Policy name', value:p.title, bind:`data-bind-ptitle="${p.id}"` })}${inputField({ id:'pd-' + p.id, label:'Short description', value:p.desc, bind:`data-bind-pdesc="${p.id}"` })}${cp ? `<div>${cp}</div>` : ''}</div>` : `<div><h3 class="t-bold">${esc(p.title)}</h3>${p.desc ? `<p class="muted">${esc(p.desc)}</p>` : ''}${cp ? `<div style="margin-top:var(--ems-gap-xs)">${cp}</div>` : ''}</div>`;
   return `<article class="card card--nested" id="${p.id}" data-pol="${p.id}"><div class="nest__head">${head}<div class="card__tools">${tools}</div></div>${ed ? rte({ id:'pb-' + p.id, label:'Policy text', html:p.body, bind:'body|' + p.id, ph:'Write the policy' }) : `<div class="pol-body">${htmlOf(p.body)}</div>`}</article>`;
 }
+const clientSteps = () => S.edit.draft.filter(clientAccessible);
+const changedIds = c => { if (!c.proposal || c.proposal.audience !== 'client') return new Set(); const A = new Map(c.sections.map(x => [x.id, x])); return new Set(c.proposal.sections.filter(sc => { const o = A.get(sc.id); return o && sectionChanges(o, sc); }).map(x => x.id)); };
 function renderSection(s, i) {
   const ed = editSpec(), generic = String(s.tpl).startsWith('g-'), edited = isEdited(s);
+  const stepIdx = S.edit && S.role === 'client' ? clientSteps().findIndex(x => x.id === s.id) : -1, stepNow = S.edit && S.edit.step || 0;
+  const cls = [stepIdx >= 0 && stepIdx === stepNow ? 'rv-current' : '', S.role === 'client' && !S.edit && changedIds(client()).has(s.id) ? 'has-change' : ''].filter(Boolean).join(' ');
   const moreBtn = items => `<span style="position:relative">${btn('More actions for ' + (s.title || 'divider'), { type:'raised', state:'neutral', fab:true, icon:'more_horiz', act:'menu', data:{ id:s.id }, side:'end' })}${menuHtml(s.id, items)}</span>`;
   const mv = [{ label:'Move up', icon:'arrow_upward', act:'mv', data:{ id:s.id, dir:-1 }, dis:i <= 1 }, { label:'Move down', icon:'arrow_downward', act:'mv', data:{ id:s.id, dir:1 }, dis:i >= secs().length - 1 || s.tpl === 'info' }];
   const drag = ed && s.tpl !== 'info' ? `draggable="true" data-drag-sec="${s.id}"` : '';
   if (s.kind === 'divider') return `<section class="divider" id="${s.id}" data-sec="${s.id}" ${drag}><span class="divider__line"></span>${ed ? `<div style="flex:0 1 280px">${inputField({ id:'st-' + s.id, label:'Divider label', value:s.title, bind:`data-bind-stitle="${s.id}"` })}</div><span class="divider__line"></span>${moreBtn([...mv, { label:'Remove divider', icon:'delete', act:'rm-sec', data:{ id:s.id }, danger:true }])}` : (s.title ? `<span class="t-bold muted" id="${s.id}-t">${esc(s.title)}</span><span class="divider__line"></span>` : '')}</section>`;
   const lock = ed && (s.kind === 'fields' || s.kind === 'table') ? `<button type="button" class="btn btn--flat s-primary fab" data-act="tog-block" data-id="${s.id}" aria-pressed="${blockEditable(s)}" data-tip="${blockEditable(s) ? 'Clients can edit this block' : 'Clients can\u2019t edit this block'}" data-tip-side="end" aria-label="${blockEditable(s) ? 'Clients can edit this block' : 'Clients can\u2019t edit this block'}">${ico('person_edit', 'ico--md' + (blockEditable(s) ? ' ico--fill' : ''))}</button>` : '';
   const tools = (!S.edit && canEditSection(s) ? btn('Edit ' + s.title, { fab:true, icon:'edit', act:'edit-start', data:{ focus:s.id }, side:'end' }) : '') + lock +
-    (ed ? moreBtn([...mv, ...(generic ? [] : [{ label:'Remove added elements', icon:'undo', act:'ex-revert', data:{ id:s.id }, dis:!edited }]), { label:'Remove block', icon:'delete', act:'rm-sec', data:{ id:s.id }, danger:true, dis:s.tpl === 'info' }]) : '');
+    (ed ? moreBtn([...mv, { label:'Remove block', icon:'delete', act:'rm-sec', data:{ id:s.id }, danger:true, dis:s.tpl === 'info' }]) : '');
   let body = '';
   if (s.kind === 'fields') body = renderFields(s);
   if (s.kind === 'table') body = renderTable(s);
@@ -2518,9 +2656,9 @@ function renderSection(s, i) {
   if (s.kind === 'group') body = `<div class="nest-list">${s.children.map((p, j) => renderPolicy(p, s, j)).join('')}</div>`;
   body += renderExtras(s) + addRow(s);
   const tchg = s.kind === 'table' && s.pending ? (S.role === 'client' ? chip('info', 'Pending review') : isSpec() ? chipPop('t-' + s.id, 'Client change: ' + rowsDiff(s.rows, s.pending.rows), '', { s }, 'table', s.id) : '') : '';
-  const chips = tchg + (isSpec() && libUpdate(s) && !S.edit ? `<button type="button" class="chip info chip--btn" data-act="libdiff-open" data-id="${s.id}">Building block updated</button>` : '') + (edited && isSpec() ? chip('', 'Added elements') : '') + '' + (s.replace && isSpec() ? chip('warn', 'Replace') : '') + (s.copied && isSpec() ? chip('info', 'Copied, not confirmed') : '') + (s.clientApproved ? chip('success', S.role === 'client' ? 'You approved this' : 'Client approved') : '');
+  const chips = tchg + (isSpec() && libUpdate(s) && !S.edit ? `<button type="button" class="chip info chip--btn" data-act="libdiff-open" data-id="${s.id}">Building block updated</button>` : '') + (edited && isSpec() ? chip('', 'Added elements') : '') + '' + (s.replace && isSpec() ? chip('warn', 'Replace') : '') + (s.copied && isSpec() ? chip('info', 'Copied, not confirmed') : '') + (stepIdx >= 0 && stepIdx < stepNow ? chip('success', 'Reviewed') : '') + (s.clientApproved && !S.edit ? chip('success', S.role === 'client' ? 'You approved this' : 'Client approved') : '');
   const title = ed && s.custom ? `<div style="flex:1;max-width:360px;margin-right:auto">${inputField({ id:'st-' + s.id, label:'Block title', value:s.title, bind:`data-bind-stitle="${s.id}"` })}</div>` : `<h2 class="t-sub" id="${s.id}-t">${esc(s.title)}</h2><span class="chips-inline">${chips}</span>`;
-  return `<section class="card" id="${s.id}" data-sec="${s.id}" aria-labelledby="${s.id}-t"><div class="card__head" ${drag}>${title}<div class="card__tools">${tools}</div></div><div class="card__body">${body}</div></section>`;
+  return `<section class="card ${cls}" id="${s.id}" data-sec="${s.id}" aria-labelledby="${s.id}-t"><div class="card__head" ${drag}>${title}<div class="card__tools">${tools}</div></div><div class="card__body">${body}</div></section>`;
 }
 const slot = i => editSpec() && i >= 1 ? `<button type="button" class="slot ${S.insertAt === i ? 'target' : ''}" data-slot="${i}" data-act="slot-add"><span class="slot__link">${ico('add')}<span>Add a block</span></span><span>or drop one here</span></button>` : '';
 function renderSpec() {
@@ -2528,10 +2666,10 @@ function renderSpec() {
   if (!S.edit) {
     const pend = pendingList(c), mine = pend.filter(it => isMineToAct(c, it)), wClient = pend.filter(it => it.type === 'proposal' && it.audience === 'client'), wSenior = pend.filter(it => !(it.type === 'proposal' && it.audience === 'client'));
     if (S.role === 'client') {
-      const d = daysSince(c.confirmed); if (d != null && d > STALE_DAYS) ban += `<div class="msg warn" role="status">${ico('schedule')}<span>Your spec was last confirmed ${d} days ago. Check that it\u2019s still right.</span>${btn('Review now', { type:'raised', icon:'arrow_forward', act:'edit-start' })}</div>`;
+      const d = daysSince(c.confirmed); if (d != null && d > STALE_DAYS) ban += `<button type="button" class="msg msg--strong" data-act="edit-start" role="status">${ico('schedule')}<span>Your spec was last confirmed ${d} days ago. Check that it\u2019s still right.</span>${ico('chevron_right')}</button>`;
     }
     const items = reviewItems(c.id);
-    if (items.length) { const mine = items.filter(e => e.act); ban += cardBox('review', S.role === 'client' ? 'Proposed by EMS|MC' : 'Changes to review', `<span class="chips-inline">${mine.length ? chip('warn', mine.length + ' to review') : ''}${items.length - mine.length ? chip('', (items.length - mine.length) + ' waiting on others') : ''}</span>`, mine.length > 1 ? btn('Approve all ' + mine.length, { type:'filled', state:'success', icon:'check', act:'review-all', data:{ scope:c.id } }) : '', `<div class="rc-list">${items.map(e => reviewCard(e)).join('')}</div>`, 'div'); }
+    if (items.length) { const mine = items.filter(e => e.act); ban += cardBox('review', S.role === 'client' ? 'Proposed by EMS|MC' : 'Changes to review', '', mine.length > 1 ? btn('Approve all ' + mine.length, { type:'raised', state:'success', icon:'check', act:'review-all', data:{ scope:c.id } }) : '', `<div class="rc-list">${items.map((e, i) => reviewCard(e, { n:i + 1 })).join('')}</div>`, 'div', 'card--attn'); }
   }
   return `<div class="content ${editSpec() ? 'is-edit' : ''}" id="content">${ban}${list.map((sc, i) => slot(i) + renderSection(sc, i)).join('')}${slot(list.length)}</div>`;
 }
@@ -2558,16 +2696,12 @@ function renderModal() {
     ${inputField({ id:'m-desc', label:'Short description', value:m.desc || '', bind:'data-bind-m="desc"' })}
     ${selectField('m-kind', 'Block type', [['fields', 'Details: labels with values'], ['text', 'Text: one formatted note'], ['table', 'Table: rows and columns'], ['group', 'Policies: titled policies']], m.kind || 'fields', 'data-bind-m="kind"')}
     ${m.kind === 'table' ? inputField({ id:'m-cols', label:'Column names', value:m.cols || '', hint:'Separate names with commas, like Name, Phone, Notes', bind:'data-bind-m="cols"' }) : ''}
-    <p class="muted">It\u2019s saved to Building blocks, so any spec can use it.</p>`, main:btn('Create block', { type:'filled', icon:'check', act:'blk-create', id:'m-main' }) });
-  if (m.type === 'send') {
-    const rows = c.sections.filter(sc => sc.kind !== 'divider').map(sc => { const can = sc.kind === 'fields' || sc.kind === 'table', v = m.access[sc.id] || 'view';
-      return `<div class="rev-row"><span>${esc(sc.title)}</span><div class="seg2" role="group" aria-label="Client access to ${esc(sc.title)}"><button type="button" data-act="acc" data-id="${sc.id}" data-v="view" aria-pressed="${v === 'view'}">${ico('visibility')}View</button><button type="button" data-act="acc" data-id="${sc.id}" data-v="edit" aria-pressed="${v === 'edit'}" ${can ? '' : 'disabled'}>${ico('person_edit', v === 'edit' ? 'ico--fill' : '')}Edit</button></div></div>`; }).join('');
-    return modalShell({ wide:true, title:'Send for review', icon:'send', body:`<p class="muted">Choose what the client can see and change.</p><div>${rows}</div>${inputField({ id:'m-msg', label:'Message to the client', value:m.msg || '', long:'sm', bind:'data-bind-m="msg"' })}${selectField('m-exp', 'Link expires', [['7', '7 days'], ['14', '14 days'], ['30', '30 days']], m.exp || '30', 'data-bind-m="exp"')}`, main:btn('Create review link', { type:'filled', icon:'send', act:'send-create', id:'m-main' }) });
-  }
+    ${m.standalone ? '' : checkbox('m-save', 'Save as a building block', 'Other specs can add it from Add blocks, and it appears under Building blocks where you can edit it.', m.save !== false, 'data-m-chk="save"')}`, main:btn('Create block', { type:'filled', icon:'check', act:'blk-create', id:'m-main' }) });
+  if (m.type === 'send') return modalShell({ title:'Send for review', icon:'send', body:`${inputField({ id:'m-msg', label:'Message (optional)', value:m.msg || '', long:'sm', bind:'data-bind-m="msg"' })}`, main:btn('Send', { type:'filled', icon:'send', act:'send-create', id:'m-main' }) });
   if (m.type === 'publish' || m.type === 'propose') {
     const lines = diffSummary(c.sections, S.edit ? S.edit.draft : c.sections), pub = m.type === 'publish';
-    return modalShell({ title:pub ? 'Publish revision ' + ((c.rev || 0) + 1) : 'Propose changes', icon:pub ? 'publish' : 'send', body:`<p class="muted">${pub ? 'Billers and clients will see this revision.' : 'A senior specialist reviews your changes before they publish.'}</p><div><p class="t-bold">What changed</p><ul class="bl">${lines.map(l => `<li>${esc(l)}</li>`).join('') || '<li>No changes yet</li>'}</ul></div>${selectField('m-aud', pub ? 'What happens next' : 'Who reviews it', pub ? [['now', 'Publish now'], ['client', 'Ask the client to approve first']] : [['senior', 'A senior specialist'], ['client', 'The client, with a senior\u2019s okay later']], m.aud || (pub ? 'now' : 'senior'), 'data-bind-m="aud"')}${inputField({ id:'m-note', label:'Note', value:m.note || '', long:'sm', bind:'data-bind-m="note"' })}`,
-      main:btn(pub ? (m.aud === 'client' ? 'Send to the client' : 'Publish revision') : 'Send for review', { type:'filled', icon:pub ? 'publish' : 'send', act:pub ? 'publish-do' : 'propose-do', id:'m-main' }) });
+    return modalShell({ title:pub ? 'Publish changes' : 'Propose changes', icon:pub ? 'publish' : 'send', body:`<p class="muted">${pub ? 'Billers and clients will see this revision.' : 'A senior specialist reviews your changes before they publish.'}</p><div><p class="t-bold">What changed</p><ul class="bl">${lines.map(l => `<li>${esc(l)}</li>`).join('') || '<li>No changes yet</li>'}</ul></div>${selectField('m-aud', pub ? 'What happens next' : 'Who reviews it', pub ? [['now', 'Publish now'], ['client', 'Ask the client to approve first']] : [['senior', 'A senior specialist'], ['client', 'The client, with a senior\u2019s okay later']], m.aud || (pub ? 'now' : 'senior'), 'data-bind-m="aud"')}${inputField({ id:'m-note', label:'Note', value:m.note || '', long:'sm', bind:'data-bind-m="note"' })}`,
+      main:btn(pub ? (m.aud === 'client' ? 'Send to the client' : 'Publish changes') : 'Send for review', { type:'filled', icon:pub ? 'publish' : 'send', act:pub ? 'publish-do' : 'propose-do', id:'m-main' }) });
   }
   if (m.type === 'revs') return modalShell({ title:'Revision history', icon:'history', back:'Close', body:[...c.revs].reverse().map(r => `<div class="rev"><div><span class="t-bold">Revision ${r.n}</span><span class="t-small muted">${esc(r.at)} by ${esc(r.by)}</span><span>${esc(r.note)}</span></div></div>`).join('') || '<p>No revisions published yet.</p>' });
   if (m.type === 'layout') {
@@ -2583,18 +2717,27 @@ function renderModal() {
 }
 
 /* ---------- dock (Footer), snackbar, prototype bar ---------- */
+function stepperHtml() {
+  const steps = clientSteps(), st = S.edit.step || 0, items = [...steps.map(x => x.title), 'Approve'], N = items.length, compact = N > 5;
+  let idx = items.map((_, i) => i); if (N > 9) idx = [...new Set([0, st - 1, st, st + 1, N - 1].filter(i => i >= 0 && i < N))].sort((a, b) => a - b);
+  const li = i => `<li class="step ${i === st ? 'cur' : i < st ? 'done' : ''}" ${i === st ? 'aria-current="step"' : ''} ${compact && i !== st ? `data-tip="${esc(items[i])}"` : ''}><span class="step__c">${i < st ? ico('check') : i + 1}</span>${compact && i !== st ? `<span class="sr-only">${esc(items[i])}</span>` : `<span class="t-bold">${esc(items[i])}</span>`}</li>`;
+  const out = []; idx.forEach((i, k) => { if (k && i - idx[k - 1] > 1) out.push('<li class="step step--gap" aria-hidden="true">\u2026</li>'); out.push(li(i)); });
+  return `<div class="ph-wrap ph-wrap--steps"><ol class="stepper stepper--page ${compact ? 'stepper--compact' : ''}" aria-label="Review progress">${out.join('')}</ol></div>`;
+}
 function renderDock() {
   const parts = [];
   if (S.view === 'new' && S.nc) {
-    parts.push(btn('Cancel changes', { state:'warn', icon:'close', act:'nc-cancel' }));
+    parts.push(btn('Cancel', { state:'warn', icon:'close', act:'nc-cancel' }));
     if (S.nc.step > 1) parts.push(btn('Back', { icon:'chevron_left', act:'nc-back' }));
     parts.push(S.nc.step < 4 ? btn('Next', { type:'filled', icon:'chevron_right', act:'nc-next', id:'btn-next' }) : btn('Create spec', { type:'filled', icon:'check', act:'nc-create', id:'btn-next' }));
   } else if (S.edit && S.role === 'client') {
-    const acc = S.edit.draft.filter(clientAccessible), st = Math.min(S.edit.step || 0, Math.max(acc.length - 1, 0));
-    parts.push(btn('Discard changes', { state:'warn', icon:'close', act:'edit-discard' }), `<span class="muted">${acc.length ? `Block ${st + 1} of ${acc.length}` : ''}</span>`, btn('Save and come back later', { type:'raised', icon:'save', act:'client-later' }), btn(st >= acc.length - 1 ? 'Approve and finish' : 'Approve and continue', { type:'filled', icon:'arrow_forward', act:'client-approve', id:'btn-save' }));
+    const n = clientSteps().length, st = S.edit.step || 0, last = st >= n;
+    parts.push(btn('Cancel', { state:'warn', icon:'close', act:'edit-discard' }), `<span class="rv-count">${n ? Math.min(st + 1, n) : 0} of ${n}</span>`, btn('Previous', { type:'raised', icon:'chevron_left', act:'client-prev', disabled:st === 0 }));
+    if (!last) parts.push(btn('Next', { type:'raised', icon:'chevron_right', act:'client-next' }));
+    if (last) parts.push(btn('Approve changes', { type:'filled', state:'success', icon:'check', act:'client-finish', id:'btn-save' }));
   } else if (S.edit) {
-    parts.push(btn('Discard changes', { state:'warn', icon:'close', act:'edit-discard' }), btn('Undo', { type:'raised', fab:true, icon:'undo', act:'undo', disabled:S.edit.idx === 0 }), btn('Redo', { type:'raised', fab:true, icon:'redo', act:'redo', disabled:S.edit.idx >= S.edit.hist.length - 1 }),
-      btn('Save draft', { type:'raised', icon:'save', act:'save-draft' }), isSenior() ? btn('Publish revision', { type:'filled', icon:'publish', act:'publish-open', id:'btn-save' }) : btn('Propose changes', { type:'filled', icon:'send', act:'propose-open', id:'btn-save' }));
+    parts.push(btn('Cancel', { state:'warn', icon:'close', act:'edit-discard' }), btn('Undo', { type:'raised', fab:true, icon:'undo', act:'undo', disabled:S.edit.idx === 0 }), btn('Redo', { type:'raised', fab:true, icon:'redo', act:'redo', disabled:S.edit.idx >= S.edit.hist.length - 1 }),
+      btn('Save as draft', { type:'raised', icon:'save', act:'save-draft' }), isSenior() ? btn('Publish changes', { type:'filled', icon:'publish', act:'publish-open', id:'btn-save' }) : btn('Propose changes', { type:'filled', icon:'send', act:'propose-open', id:'btn-save' }));
   }
   $('#dock').innerHTML = parts.length ? `<div>${parts.join('')}</div>` : '';
   renderSnack();
@@ -2605,13 +2748,7 @@ function renderSnack() {
   document.documentElement.style.setProperty('--snack-b', ($('#dock').innerHTML ? 88 : 12) + 'px');
 }
 function toast(text, o = {}) { clearTimeout(toast.t); S.snack = { text, ...o }; renderSnack(); toast.t = setTimeout(() => { S.snack = null; renderSnack(); }, o.action ? 9000 : 3000); }
-function renderProto() {
-  const seg = (name, opts, cur) => `<div class="seg" role="group" aria-label="${name}">${opts.map(o => `<button type="button" aria-pressed="${o[0] === cur}" data-act="${o[2]}" data-v="${o[0]}"><span>${o[1]}</span></button>`).join('')}</div>`;
-  $('#proto').innerHTML = `<span class="proto__label">Prototype</span><div class="proto__group"><span>View as</span>${seg('View as', [['biller', 'Biller', 'role'], ['client', 'Client', 'role'], ['specialist', 'Specialist', 'role'], ['senior', 'Senior specialist', 'role']], S.role)}</div>
-    <div class="proto__group"><span>Color</span>${seg('Color mode', [['e2-light', 'Light', 'mode'], ['e2-dark', 'Dark', 'mode'], ['e2-light-high-contrast', 'Light HC', 'mode'], ['e2-dark-high-contrast', 'Dark HC', 'mode']], S.mode)}</div>
-    <div class="proto__group"><span>Spacing</span>${seg('Spacing', [['default', 'Default', 'spacing'], ['compact', 'Compact', 'spacing']], S.spacing)}</div>
-    <button type="button" class="linkbtn" data-act="e2link">Open from an E2 link</button><button type="button" class="linkbtn" data-act="reset">Reset data</button>`;
-}
+function renderProto() { $('#proto').innerHTML = ''; }
 
 /* ---------- render orchestration ---------- */
 function withFocus(fn) {
@@ -2630,11 +2767,11 @@ function renderPage() {
 }
 function placeFloaters() {
   const host = $('#floaters'); if (!host) return;
-  $$('#page .menu[data-for],#page .pop[data-for]').forEach(el => host.appendChild(el));
+  $$('#page .menu[data-for],#page .pop[data-for],#sidebar .menu[data-for]').forEach(el => host.appendChild(el));
   $$('#floaters .menu,#floaters .pop').forEach(el => {
     const t = $$('[data-act="menu"]').find(b => b.dataset.id === el.dataset.for); if (!t) { el.remove(); return; }
     const r = t.getBoundingClientRect(), w = el.offsetWidth, h = el.offsetHeight, vw = innerWidth, vh = innerHeight;
-    let left = el.classList.contains('menu') ? r.right - w : r.left, top = r.bottom + 4; left = Math.max(8, Math.min(left, vw - w - 8)); if (top + h > vh - 8) top = Math.max(8, r.top - h - 4);
+    let left = el.classList.contains('menu') ? r.right - w : r.left, top = r.bottom + 4; if (el.dataset.pos === 'right') { left = r.right + 8; top = r.bottom - h; } left = Math.max(8, Math.min(left, vw - w - 8)); if (top + h > vh - 8) top = Math.max(8, r.top - h - 4); if (top < 8) top = 8;
     el.style.left = Math.round(left) + 'px'; el.style.top = Math.round(top) + 'px';
   });
 }
@@ -2654,24 +2791,24 @@ function proposalBlocks(c) {
   return out;
 }
 const proposalHtml = c => proposalBlocks(c).map(g => `<div class="pgrp"><p class="t-bold">${esc(g.t)}</p>${g.note ? `<p class="muted">${esc(g.note)}</p>` : g.rows.map(r => `<div class="chg"><p class="t-small t-bold">${esc(r[0])}</p><div class="pdl"><span class="pdl__k">Current</span><span class="pdl__k">${esc(r[1] || 'Not set')}</span><span class="pdl__k">Proposed</span><span class="pdl__v">${esc(r[2])}</span></div></div>`).join('')}</div>`).join('') || '<p class="muted">No differences</p>';
-const cmpHtml = (label, from, to) => `<div class="cmp-row">${label ? `<p class="t-small t-bold">${esc(label)}</p>` : ''}<div class="cmp"><div class="cmp__col"><span class="cmp__h">Current</span><span>${esc(from || 'Not set')}</span></div><div class="cmp__col is-new"><span class="cmp__h">Proposed</span><span>${esc(to)}</span></div></div></div>`;
+const cmpHtml = (label, from, to) => `<div class="cmp-row">${label ? `<p class="t-small t-bold">${esc(label)}</p>` : ''}<div class="cmp2"><div class="cmp2__c"><span class="cmp__h">Current</span><span>${esc(from || 'Not set')}</span></div><span class="cmp2__a">${ico('arrow_forward')}</span><div class="cmp2__c is-new"><span class="cmp__h">Proposed</span><span>${esc(to)}</span></div></div></div>`;
 const tableCmp = sc => tableDetail(sc).map(g => `<div class="cmp-row"><p class="t-small t-bold">${esc(g.k)}</p><div class="pdl">${g.lines.map(l => `<span class="pdl__k">${esc(l[0])}</span><span class="pdl__v">${esc(l[1])}</span>`).join('')}</div></div>`).join('') || '<p class="muted">No differences</p>';
 const proposalCmp = c => proposalBlocks(c).map(g => `<div class="rc__blk"><p class="t-bold">${esc(g.t)}</p>${g.note ? `<p class="muted">${esc(g.note)}</p>` : g.rows.map(r => r[1] === '' && r[0] === 'Rows' ? `<div class="cmp-row"><p class="t-small t-bold">${esc(r[0])}</p><p>${esc(r[2])}</p></div>` : cmpHtml(r[0], r[1], r[2])).join('')}</div>`).join('') || '<p class="muted">No differences</p>';
 const tableLines = sc => tableDetail(sc).map(g => { const k = g.k.split(':')[0], cls = k === 'Added' ? 'add' : k === 'Removed' ? 'del' : 'chg'; return `<div class="chgline"><span class="tag tag--${cls}">${esc(k)}</span><span>${g.k.startsWith('Changed') ? `<b>${esc(g.k.slice(9))}</b> ` : ''}${g.k.startsWith('Changed') ? g.lines.map(l => `${esc(l[0])}: ${esc(l[1])}`).join('; ') : esc(g.lines.map(l => l[1]).join(', '))}</span></div>`; }).join('') || '<p class="muted">No differences</p>';
 function reviewCard(e, opts) {
-  const { showClient = false } = typeof opts === 'object' && opts ? opts : {};
+  const { showClient = false, n = 0 } = typeof opts === 'object' && opts ? opts : {};
   const { c, it } = e, by = it.type === 'proposal' ? c.proposal : it.type === 'field' ? it.f.pending : it.s.pending, mode = modeOf(c, it), cl = S.role === 'client', d = { id:it.id, type:it.type, cid:c.id };
-  const nb = it.type === 'proposal' ? proposalBlocks(c).length : 0;
+  const nb = it.type === 'proposal' ? proposalBlocks(c).length : 0, mine = !!(by.rec && by.rec.by === who());
   const title = it.type === 'field' ? it.f.label : it.type === 'table' ? it.s.title : 'Proposed changes';
   const ctx = [showClient ? `<button type="button" class="lnk" data-act="open-spec" data-cid="${c.id}">${esc(c.name)}</button>` : '', it.type === 'field' ? esc(it.s.title) : it.type === 'proposal' ? `${nb} block${nb === 1 ? '' : 's'} changed` : ''].filter(Boolean).join(' \u00b7 ');
-  const rec = by.rec ? chip(by.rec.verdict === 'approve' ? 'success' : 'warn', `${by.rec.by} suggests ${by.rec.verdict === 'approve' ? 'approving' : 'rejecting'}`) : '';
+  const rec = by.rec ? chip(by.rec.verdict === 'approve' ? 'success' : 'warn', `${by.rec.by === who() ? 'You suggested' : by.rec.by + ' suggests'} ${by.rec.verdict === 'approve' ? 'approving' : 'rejecting'}`) : '';
   const wait = mode === 'waitClient' ? chip('', 'Waiting on the client') : mode === 'waitSenior' ? chip('', 'Waiting on a senior') : '';
   const acts = { decide:btn(cl ? 'Deny' : 'Reject', { type:'raised', state:'danger', icon:'close', act:'review-reject', data:d }) + btn('Approve', { type:'filled', state:'success', icon:'check', act:'review-accept', data:d }),
-    suggest:btn('Suggest reject', { type:'raised', state:'danger', icon:'close', act:'suggest', data:{ ...d, v:'reject' } }) + btn('Suggest approve', { type:'raised', icon:'check', act:'suggest', data:{ ...d, v:'approve' } }),
+    suggest:btn('Reject', { type:mine ? 'flat' : 'raised', state:'danger', icon:'close', act:'suggest', data:{ ...d, v:'reject' } }) + btn('Approve', { type:mine ? 'flat' : 'raised', state:'success', icon:'check', act:'suggest', data:{ ...d, v:'approve' } }),
     waitSenior:btn('Withdraw', { state:'warn', icon:'close', act:'withdraw', data:d }) + btn('Open in editor', { type:'raised', icon:'edit', act:'proposal-edit', data:{ cid:c.id } }),
     waitClient:btn('Withdraw', { state:'warn', icon:'close', act:'withdraw', data:d }) + btn('Remind client', { type:'raised', icon:'notifications_active', act:'remind-proposal', data:{ cid:c.id } }), none:'' }[mode];
   const detail = it.type === 'proposal' ? `${by.note ? `<p class="rc__note">${esc(by.note)}</p>` : ''}${proposalCmp(c)}` : it.type === 'field' ? cmpHtml('', it.f.value, it.f.pending.value) : tableLines(it.s);
-  return `<article class="card card--nested rc"><div class="rc__head"><div class="rc__meta"><span class="t-bold">${esc(title)}</span>${ctx ? `<span class="t-small muted">${ctx}</span>` : ''}</div><span class="chips-inline">${rec}${wait}</span></div><div class="rc__body">${detail}</div><div class="rc__foot"><span class="t-small muted">Proposed by ${esc(by.by)} on ${esc(by.at)}</span><div class="rc__acts">${acts}</div></div></article>`;
+  return `<article class="card card--nested rc"><div class="rc__title"><span class="rc__tl">${n ? `<span class="rc__n">${n}</span>` : ''}<span class="t-bold">${esc(title)}</span></span>${ctx ? `<span class="t-small muted">${ctx}</span>` : ''}${rec || wait ? `<span class="chips-inline">${rec}${wait}</span>` : ''}</div><div class="rc__cmp">${detail}</div><span class="t-small rc__by">Proposed by ${esc(by.by)} on ${esc(by.at)}</span><div class="rc__acts">${acts}</div></article>`;
 }
 function tplDrawer(d) {
   const b = blockDef(d.tpl), can = isSenior(), dr = d.draft, st = dr.struct, n = usedIn(d.tpl), sub = `Version ${TPL_VER[d.tpl] || 1}. Used in ${n} spec${n === 1 ? '' : 's'}`;
@@ -2693,17 +2830,18 @@ function tplDrawer(d) {
 }
 function drawerBody(d) {
   if (d.type === 'revs') { const c = client();
-    return { title:`Revision history`, sub:c.name, body:c.revs.length ? `<div class="twrap"><table><thead><tr><th class="num">Rev</th><th>Date</th><th>Type</th><th>What changed</th><th>Requested by</th><th>Approved by</th></tr></thead><tbody>${[...c.revs].reverse().map(r => `<tr><td class="num">${r.n}</td><td>${esc(r.at)}</td><td>${chip('', r.kind || 'Published')}</td><td>${(r.changes || []).length ? `<ul class="bl">${r.changes.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}${r.note ? `<span class="muted">${esc(r.note)}</span>` : ''}</td><td>${esc(r.requestedBy || r.by)}</td><td>${esc(r.approvedBy || r.by)}</td></tr>`).join('')}</tbody></table></div>` : '<div class="empty"><p>No revisions published yet.</p></div>' }; }
+    return { title:`Revision history`, sub:c.name, body:c.revs.length ? `<div class="twrap"><table><thead><tr><th class="num">Rev</th><th>Date</th><th>Type</th><th>What changed</th><th>Requested by</th><th>Approved by</th></tr></thead><tbody>${[...c.revs].reverse().map(r => `<tr><td class="num">${r.n}</td><td>${esc(r.at)}</td><td>${chip('', r.kind || 'Published')}</td><td>${(r.details || []).length ? detailsHtml(r.details) : (r.changes || []).length ? `<ul class="bl">${r.changes.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}${r.note ? `<span class="muted">${esc(r.note)}</span>` : ''}</td><td>${esc(r.requestedBy || r.by)}</td><td>${esc(r.approvedBy || r.by)}</td></tr>`).join('')}</tbody></table></div>` : '<div class="empty"><p>No revisions published yet.</p></div>' }; }
   if (d.type === 'review') { const list = reviewItems(d.scope), mine = list.filter(e => e.act);
     return { title:d.scope === 'all' ? 'Approvals queue' : 'Proposed changes', sub:`${mine.length} to review${d.done ? `. ${d.done} done this session` : ''}`, body:list.length ? list.map(reviewCard).join('') : `<div class="empty"><p>Nothing left to review.</p></div>`,
-      foot:mine.length > 1 ? btn('Approve all ' + mine.length, { type:'filled', state:'success', icon:'check', act:'review-all', data:{ scope:d.scope } }) : '' }; }
+      foot:mine.length > 1 ? btn('Approve all ' + mine.length, { type:'raised', state:'success', icon:'check', act:'review-all', data:{ scope:d.scope } }) : '' }; }
   if (d.type === 'notes') { const l = notesFor();
     return { title:'Notifications', sub:'', body:l.length ? l.map(n => `<button type="button" class="note ${n.read ? '' : 'unread'}" data-act="note-go" data-id="${n.id}">${ico(n.icon || 'info')}<div><span>${esc(n.text)}</span><span class="t-small muted">${esc(n.at)}${isSpec() ? '. ' + esc((CLIENTS.find(x => x.id === n.cid) || {}).name || '') : ''}</span></div>${ico('chevron_right', 'note__go')}</button>`).join('') : '<div class="empty"><p>No notifications.</p></div>' }; }
   if (d.type === 'tpl') return tplDrawer(d);
 }
+const drawerW = type => type === 'revs' ? Math.round((innerWidth - 70 - (S.view === 'spec' ? 288 : 0)) * 0.75) : type === 'tpl' ? 560 : 520;
 function renderDrawer() {
   const host = $('#drawer'), d = S.drawer; let el = host.querySelector('.sdrawer');
-  document.documentElement.dataset.drawer = d ? 'on' : 'off'; document.documentElement.style.setProperty('--drawer-w', d ? (d.type === 'revs' ? '780px' : d.type === 'tpl' ? '560px' : '520px') : '0px');
+  document.documentElement.dataset.drawer = d ? 'on' : 'off'; document.documentElement.style.setProperty('--drawer-w', d ? drawerW(d.type) + 'px' : '0px');
   if (!d) { if (el) { el.classList.remove('is-open'); setTimeout(() => { if (!S.drawer && host.firstChild) host.innerHTML = ''; }, 300); } return; }
   const b = drawerBody(d), inner = `<div class="sdrawer__head"><div><h2 class="t-sub">${esc(b.title)}</h2>${b.sub ? `<span class="muted">${esc(b.sub)}</span>` : ''}</div>${btn('Close', { fab:true, icon:'close', act:'drawer-close' })}</div><div class="sdrawer__body">${b.body}</div>${b.foot ? `<div class="sdrawer__foot">${b.foot}</div>` : ''}`;
   if (!el) { host.innerHTML = `<aside class="sdrawer" role="complementary" aria-label="${esc(b.title)}">${inner}</aside>`; el = host.querySelector('.sdrawer'); requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('is-open'))); return; }
@@ -2777,18 +2915,18 @@ function applyHash() {
 function startEdit(focus) {
   const c = client(); let draft, step = 0;
   if (isSpec() && c.draft) draft = clone(c.draft.sections);
-  else if (S.role === 'client' && c.clientDraft) { draft = clone(c.clientDraft.sections); step = c.clientDraft.step || 0; }
   else { draft = clone(c.sections); if (S.role === 'client') draft.forEach(sc => { if (sc.kind === 'fields') sc.fields.forEach(f => { if (f.edit && f.pending) f.value = f.pending.value; }); if (sc.kind === 'table' && sc.clientEdit && sc.pending) sc.rows = clone(sc.pending.rows); }); }
   const base = JSON.stringify(draft);
-  S.edit = { cid:S.cid, draft, base, hist:[base], idx:0, notified:new Set(), step }; S.menu = null; S.leftTab = 'page'; S.insertAt = null; render();
+  S.edit = { cid:S.cid, draft, base, hist:[base], idx:0, notified:new Set(), step:0 }; S.menu = null; S.leftTab = 'page'; S.insertAt = null; render();
+  if (S.role === 'client') { const f0 = clientSteps()[0]; if (f0) setTimeout(() => goto(f0.id, true), 60); }
   setTimeout(() => { if (focus) goto(focus, true); const el = focus && document.getElementById(focus); const f = el ? (el.querySelector('input,textarea,[contenteditable]') || el) : $('.content input.field__input'); f && f.focus && f.focus({ preventScroll:!!focus }); }, 0);
 }
 function commit() { const j = JSON.stringify(S.edit.draft); if (j === S.edit.hist[S.edit.idx]) return; S.edit.hist = S.edit.hist.slice(0, S.edit.idx + 1); S.edit.hist.push(j); S.edit.idx++; }
 function restore(i) { S.edit.idx = i; S.edit.draft = JSON.parse(S.edit.hist[i]); S.menu = null; render(); }
 function publishSections(sections, note, by, meta = {}, c = client()) {
-  const lines = diffSummary(c.sections, sections);
+  const lines = diffSummary(c.sections, sections), prevSections = c.sections;
   c.sections = clone(sections); c.rev = (c.rev || 0) + 1;
-  c.revs.push({ n:c.rev, at:TODAY, by, kind:meta.kind || 'Published', note:note || '', changes:lines.length ? lines : ['Revision published'], requestedBy:meta.requestedBy || by, approvedBy:meta.approvedBy || by });
+  c.revs.push({ n:c.rev, at:TODAY, by, kind:meta.kind || 'Published', note:note || '', changes:lines.length ? lines : ['Revision published'], details:diffDetails(c.sections === sections ? [] : prevSections, sections), requestedBy:meta.requestedBy || by, approvedBy:meta.approvedBy || by });
   c.updated = TODAY; c.by = by; c.draft = null; if (c.status === 'Setting up' && c.rev === 1) c.status = 'Active';
   const h = c.sections.find(x => x.tpl === 'history'); if (h) h.rows.push({ id:nid('r'), date:TODAY, req:'', sum:`Revision ${c.rev}: ${note || lines[0] || 'published'}`, del:'', by:meta.requestedBy || '', who:by });
 }
@@ -2828,6 +2966,7 @@ function createBlock() {
   if (kind === 'text') struct = { body:'' };
   if (kind === 'table') { const cols = (m.cols || '').split(',').map(x => x.trim()).filter(Boolean); struct = { cols:(cols.length ? cols : ['Name', 'Notes']).slice(0, 8).map((l, i) => ({ k:'c' + i, l })), rows:[], addLabel:'Add row' }; }
   if (kind === 'group') struct = { children:[{ id:nid('p-x'), tpl:'custom', title:'New policy', desc:'', body:'', custom:true }] };
+  if (!m.standalone && m.save === false) { const sec = { id:nid('s-x'), tpl:'g-one' + nid('o'), title, kind, custom:true, extras:[] }; if (kind === 'fields') sec.fields = [F('New detail', '', { group:'Details', custom:true })]; if (kind === 'text') sec.body = ''; if (kind === 'table') Object.assign(sec, { cols:struct.cols, rows:[], addLabel:'Add row' }); if (kind === 'group') sec.children = struct.children; S.edit.draft.push(sec); commit(); S.modal = null; render(); requestAnimationFrame(() => goto(sec.id)); toast('Block added to this spec only'); return; }
   LIB_CUSTOM.push({ tpl, title, desc:m.desc || 'Custom block', cat:'Your blocks', kind, struct });
   if (m.standalone) { ensureStruct(tpl); S.modal = null; render(); openDrawer({ type:'tpl', tpl, draft:tplDraft(tpl) }); toast('Building block created. Set it up here.'); return; }
   S.modal = null; renderOverlay(); addBlock(tpl); toast('Block created and added');
@@ -2861,7 +3000,7 @@ const notify = (cid, to, text, icon = 'info', target = null) => { NOTES.unshift(
 const notesFor = () => NOTES.filter(n => (S.role === 'client' && n.to === 'client' && n.cid === CLIENT_USER_CID) || (isSpec() && n.to === 'editors'));
 const unreadCount = () => notesFor().filter(n => !n.read).length;
 function commitReview(c, items, accept) {
-  const by = ACTOR[S.role], lines = [], reqs = new Set(), labels = []; let firstAnchor = null;
+  const by = ACTOR[S.role], lines = [], dets = [], reqs = new Set(), labels = []; let firstAnchor = null;
   items.forEach(it => {
     if (it.type === 'proposal') {
       const pr = c.proposal, fromClient = (pr.audience || 'senior') === 'client';
@@ -2870,13 +3009,14 @@ function commitReview(c, items, accept) {
       c.proposal = null; return;
     }
     const pend = it.type === 'field' ? it.f.pending : it.s.pending, label = it.type === 'field' ? it.f.label : it.s.title; reqs.add(pend.by); labels.push(label); if (!firstAnchor) firstAnchor = it.type === 'field' ? 'f-' + it.id : it.id;
+    if (accept) { if (it.type === 'field') dets.push({ block:it.s.title, label:it.f.label, from:it.f.value, to:pend.value }); else tableChanges(it.s.cols, it.s.rows, pend.rows).forEach(x => dets.push({ block:it.s.title, ...x })); }
     if (accept) lines.push(it.type === 'field' ? `${label}: ${it.f.value || 'empty'} to ${pend.value}` : `${label}: ${rowsDiff(it.s.rows, pend.rows)}`);
     [c.sections, S.edit && S.edit.cid === c.id && S.edit.draft, c.proposal && it.type !== 'proposal' && c.proposal.sections].filter(Boolean).forEach(list => {
       if (it.type === 'field') { for (const sc of list) if (sc.kind === 'fields') { const f = sc.fields.find(x => x.id === it.id); if (f && f.pending) { if (accept) f.value = f.pending.value; delete f.pending; } } }
       else { const sc = list.find(x => x.id === it.id); if (sc && sc.pending) { if (accept) sc.rows = sc.pending.rows; delete sc.pending; } }
     });
   });
-  if (lines.length) { c.rev = (c.rev || 0) + 1; c.revs.push({ n:c.rev, at:TODAY, by, kind:'Client change approved', note:'', changes:lines, requestedBy:[...reqs].join(', '), approvedBy:by }); c.updated = TODAY; c.by = by; notify(c.id, 'client', lines.length > 1 ? `Your ${lines.length} changes were approved and published in revision ${c.rev}.` : `Your change to ${labels[0]} was approved and published in revision ${c.rev}.`, 'check_circle', { cid:c.id, open:'revs' }); }
+  if (lines.length) { c.rev = (c.rev || 0) + 1; c.revs.push({ n:c.rev, at:TODAY, by, kind:'Client change approved', note:'', changes:lines, details:dets, requestedBy:[...reqs].join(', '), approvedBy:by }); c.updated = TODAY; c.by = by; notify(c.id, 'client', lines.length > 1 ? `Your ${lines.length} changes were approved and published in revision ${c.rev}.` : `Your change to ${labels[0]} was approved and published in revision ${c.rev}.`, 'check_circle', { cid:c.id, open:'revs' }); }
   else if (labels.length) notify(c.id, 'client', `Your change to ${labels.join(', ')} wasn\u2019t accepted. Contact EMS|MC if you have questions.`, 'close', { cid:c.id, anchor:firstAnchor });
 }
 function reviewAct(cid, refs, accept) {
@@ -2896,12 +3036,12 @@ function openLinkBar(rteEl) {
 }
 function restoreRange(area) { area.focus(); if (rteRange) { const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(rteRange); } }
 const ACTIONS = {
-  role(a) { const v = a.dataset.v; if (v === S.role) return; S.edit = null; S.nc = null; S.modal = null; S.drawer = null; S.role = v; S.query = ''; S.menu = null;
+  role(a) { const v = a.dataset.v; S.menu = null; if (v === S.role) { renderSidebar(); renderPage(); return; } S.edit = null; S.nc = null; S.modal = null; S.drawer = null; S.role = v; S.query = ''; S.menu = null;
     if (v === 'client') { openClient(CLIENT_USER_CID); return; }
     if (S.view === 'new' || (S.view === 'spec' && !visibleClients().some(c => c.id === S.cid))) { S.view = 'list'; S.cid = null; S.appCollapsed = false; setHash('#/clients'); }
     render(); },
   _role_old() {},
-  role(a) { const v = a.dataset.v; if (v === S.role) return; S.edit = null; S.nc = null; S.modal = null; S.drawer = null; S.role = v; S.query = ''; S.menu = null;
+  role(a) { const v = a.dataset.v; S.menu = null; if (v === S.role) { renderSidebar(); renderPage(); return; } S.edit = null; S.nc = null; S.modal = null; S.drawer = null; S.role = v; S.query = ''; S.menu = null;
     if (v === 'client') { openClient(CLIENT_USER_CID); return; }
     if (S.view === 'new' || (S.view === 'spec' && !visibleClients().some(c => c.id === S.cid))) { S.view = 'list'; S.cid = null; S.appCollapsed = false; setHash('#/clients'); }
     render(); },
@@ -2923,7 +3063,7 @@ const ACTIONS = {
   'q-clear'() { S.query = ''; renderPage(); $('#q') && $('#q').focus(); },
   'sb-toggle'(a) { S.sbMin[a.dataset.v] = !S.sbMin[a.dataset.v]; renderPage(); },
   'rte-toggle'() { S.rteMin = !S.rteMin; $$('.rte').forEach(r => r.classList.toggle('rte--min', S.rteMin)); $$('.rte__tg').forEach(b => { const t = S.rteMin ? 'Show formatting options' : 'Hide formatting options'; b.dataset.tip = t; b.setAttribute('aria-label', t); b.setAttribute('aria-expanded', String(!S.rteMin)); b.firstChild.textContent = S.rteMin ? 'expand_more' : 'expand_less'; }); },
-  menu(a) { S.menu = S.menu === a.dataset.id ? null : a.dataset.id; renderPage(); },
+  menu(a) { S.menu = S.menu === a.dataset.id ? null : a.dataset.id; renderSidebar(); renderPage(); },
   'edit-start'(a) { startEdit(a.dataset.focus); },
   'edit-discard'() { if (dirty()) openModal({ type:'discard', then:() => { S.edit = null; render(); } }, 'btn-edit'); else { S.edit = null; render(); } },
   'discard-yes'() { const t = S.modal.then; S.modal = null; S.edit = null; S.nc = null; renderOverlay(); t && t(); render(); },
@@ -3109,17 +3249,29 @@ Object.assign(ACTIONS, {
   suggest(a) {
     const c = CLIENTS.find(x => x.id === a.dataset.cid), it = pendingList(c).find(x => x.id === a.dataset.id && x.type === a.dataset.type); if (!it) return;
     const holder = it.type === 'proposal' ? c.proposal : it.type === 'field' ? it.f.pending : it.s.pending, label = it.type === 'field' ? it.f.label : it.type === 'table' ? it.s.title : 'the proposed changes';
-    holder.rec = { by:who(), verdict:a.dataset.v, at:TODAY }; notify(c.id, 'editors', `${who()} suggests ${a.dataset.v === 'approve' ? 'approving' : 'rejecting'} ${label} for ${c.name}.`, 'rate_review', { cid:c.id }); render(); toast('Suggestion saved. A senior specialist decides.');
+    holder.rec = { by:who(), verdict:a.dataset.v, at:TODAY }; notify(c.id, 'editors', `${who()} suggests ${a.dataset.v === 'approve' ? 'approving' : 'rejecting'} ${label} for ${c.name}.`, 'rate_review', { cid:c.id }); render(); toast('Your suggestion has been sent to a senior specialist.', { icon:'send', state:'success' });
   },
   withdraw(a) { const c = CLIENTS.find(x => x.id === a.dataset.cid); if (!c.proposal) return; const aud = c.proposal.audience; c.proposal = null; if (aud === 'client') notify(c.id, 'client', 'EMS|MC withdrew the changes they proposed.', 'close', { cid:c.id }); render(); toast('Proposal withdrawn', { icon:'info' }); },
   'remind-proposal'(a) { const c = CLIENTS.find(x => x.id === a.dataset.cid); notify(c.id, 'client', 'A reminder: EMS|MC is waiting for you to approve or deny their proposed changes.', 'rate_review', { cid:c.id, open:'review' }); toast(`Reminder sent to ${c.name}`, { icon:'notifications_active' }); },
   'proposal-edit'(a) { const cid = a.dataset.cid || S.cid, c = CLIENTS.find(x => x.id === cid); if (!c.proposal) return; c.draft = { sections:clone(c.proposal.sections), by:who(), at:TODAY }; c.proposal = null; guard(() => { openClient(cid); startEdit(); }); }
 });
 
+
+function stepTo(n) { S.edit.step = n; render(); const steps = clientSteps(), t = steps[Math.min(n, steps.length - 1)]; if (t) goto(t.id); }
+Object.assign(ACTIONS, {
+  'client-next'() { const n = clientSteps().length, st = S.edit.step || 0; if (st < n) stepTo(st + 1); },
+  'client-prev'() { const st = S.edit.step || 0; if (st > 0) stepTo(st - 1); },
+  'client-finish'() { const c = client(), n = applyClientChanges(); c.confirmed = TODAY; c.clientDraft = null; notify(c.id, 'editors', `${ACTOR.client} reviewed and confirmed the spec for ${c.name}.`, 'check_circle', { cid:c.id }); S.edit = null; render(); toast(n ? `Approved. ${n} change${n > 1 ? 's' : ''} sent to EMS|MC for review.` : 'Your changes have been approved. Thank you.'); },
+  'send-create'() { const m = S.modal, c = client(); c.review = { at:TODAY, msg:m.msg }; notify(c.id, 'client', m.msg && m.msg.trim() ? `EMS|MC asked you to review your spec: ${m.msg.trim()}` : 'EMS|MC asked you to review your spec.', 'rate_review', { cid:c.id, open:'start' }); S.modal = null; render(); toast('Sent to the client'); }
+});
+const keepScroll = fn => { const w = $('#wrapper'), hb = $('.ems-app-header').getBoundingClientRect().bottom, el = $$('.content > [data-sec]').find(e => e.getBoundingClientRect().bottom > hb + 4), id = el && el.id, top = el ? el.getBoundingClientRect().top : 0, sc = w.scrollTop; fn(); const adjust = () => { const n = id && document.getElementById(id); if (n) { const d = n.getBoundingClientRect().top - top; if (Math.abs(d) > 1) w.scrollTo({ top:w.scrollTop + d, behavior:'instant' }); } else w.scrollTo({ top:sc, behavior:'instant' }); }; adjust(); requestAnimationFrame(() => { adjust(); requestAnimationFrame(adjust); }); setTimeout(adjust, 160); };
+['save-draft', 'publish-do', 'propose-do', 'client-finish', 'discard-yes', 'edit-save'].forEach(k => { const f = ACTIONS[k]; if (f) ACTIONS[k] = (a, e) => keepScroll(() => f(a, e)); });
+
 /* ---------- events ---------- */
 document.addEventListener('mousedown', e => { if (e.target.closest('.rtb,.rte__tg')) { const sl = window.getSelection(), root = e.target.closest('.rte'); if (sl.rangeCount && root && root.contains(sl.anchorNode)) rteRange = sl.getRangeAt(0).cloneRange(); e.preventDefault(); } });
 document.addEventListener('click', e => {
-  if (S.menu && !e.target.closest('.menu,.pop,[data-act="menu"]')) { S.menu = null; renderPage(); }
+  if (S.menu && !e.target.closest('.menu,.pop,[data-act="menu"]')) { S.menu = null; renderSidebar(); renderPage(); }
+  if (S.drawer && !e.target.closest('.sdrawer,#overlay,#floaters,#snackbar,.dock,[data-act="revs-open"],[data-act="notes-open"],[data-act="tpl-open"],[data-act="note-go"]')) { S.drawer = null; renderDrawer(); }
   const rb = e.target.closest('.rtb'); if (rb) { const cmd = rb.dataset.rteCmd, root = rb.closest('.rte'); if (cmd === 'link') openLinkBar(root); else if (cmd === 'image') { rteRange = (() => { const sl = window.getSelection(); return sl.rangeCount && root.contains(sl.anchorNode) ? sl.getRangeAt(0).cloneRange() : rteRange; })(); root.querySelector('[data-rte-img]').click(); } else execRte(cmd, rb); return; }
   const a = e.target.closest('[data-act]'); if (!a || a.disabled) return;
   if (a.closest('.tile') && e.target.closest('.tile') !== a) return;
@@ -3159,6 +3311,7 @@ document.addEventListener('change', e => {
   if (S.edit && (d.bind || d.bindCell || d.bindLabel || d.bindPtitle || d.bindPdesc || d.bindStitle || d.bindImg || d.bindCol || d.bindXd)) { commit(); renderDock(); return; }
   if (d.rteImg !== undefined && t.files && t.files[0]) { const file = t.files[0], root = t.closest('.rte'), area = root.querySelector('.rte__area'); if (file.size > 2.5e6) { toast('Choose an image under 2.5 MB', { icon:'error', state:'' }); return; } const r = new FileReader(); r.onload = () => { restoreRange(area); document.execCommand('insertImage', false, r.result); area.dispatchEvent(new Event('input', { bubbles:true })); commit(); renderDock(); }; r.readAsDataURL(file); t.value = ''; return; }
   if (d.tpDep !== undefined) { if (t.value) { S.drawer.draft.req.push(t.value); renderDrawer(); } return; }
+  if (d.mChk) { S.modal[d.mChk] = t.checked; return; }
   if (d.bindFrom !== undefined) { S.blockFrom = t.value; renderPage(); return; }
   if (d.bindM === 'kind') { S.modal.kind = t.value; renderOverlay(); setTimeout(() => $('#m-kind') && $('#m-kind').focus(), 0); return; }
   if (d.bindM) { S.modal[d.bindM] = t.value; return; }
@@ -3179,7 +3332,7 @@ document.addEventListener('keydown', e => {
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k' && S.view === 'spec') { e.preventDefault(); const q = $('#q'); q && (q.focus(), q.select()); return; }
   if (e.key === 'Escape') {
     if (S.modal) { ACTIONS['modal-close'](); return; }
-    if (S.menu) { S.menu = null; renderPage(); return; }
+    if (S.menu) { S.menu = null; renderSidebar(); renderPage(); return; }
     if (S.drawer) { S.drawer = null; renderDrawer(); return; }
     if (document.activeElement && document.activeElement.id === 'lq') { document.activeElement.blur(); return; }
     if (document.activeElement && document.activeElement.id === 'q' && S.query) { S.query = ''; renderPage(); $('#q').focus(); return; }
@@ -3261,7 +3414,8 @@ document.addEventListener('focusin', e => { const el = e.target.closest && e.tar
 window.addEventListener('hashchange', applyHash);
 narrow.addEventListener('change', () => render());
 window.addEventListener('beforeunload', e => { if (dirty()) { e.preventDefault(); e.returnValue = ''; } });
-new ResizeObserver(() => document.documentElement.style.setProperty('--header-h', $('.ems-app-header').offsetHeight + 'px')).observe($('.ems-app-header'));
+new ResizeObserver(() => { document.documentElement.style.setProperty('--header-h', $('.ems-app-header').offsetHeight + 'px'); layoutHeader(); if (S.drawer) document.documentElement.style.setProperty('--drawer-w', drawerW(S.drawer.type) + 'px'); }).observe($('.ems-app-header'));
+window.addEventListener('resize', () => { layoutHeader(); if (S.drawer) document.documentElement.style.setProperty('--drawer-w', drawerW(S.drawer.type) + 'px'); });
 render();
 if (location.hash.startsWith('#/clients')) applyHash();
 })();
