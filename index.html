@@ -1892,11 +1892,118 @@ button.msg--strong:hover{background:var(--ems-surface-warning-stronger)}
 .btn--flat.s-success:hover{background:var(--ems-surface-success-subtle);color:var(--ems-text-success-default);box-shadow:var(--ems-fx-neutral-default-raised)}
 .btn--flat.s-success:hover .ico{color:currentColor}
 
+/* policy answers */
+.smart{display:flex;flex-direction:column;gap:var(--ems-gap-lg);min-width:0}
+.smart fieldset,.smart__param{border:0;margin:0;padding:0;min-width:0}
+.smart legend{padding:0;margin-bottom:var(--ems-gap-sm)}
+.smart__opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:var(--ems-gap-md)}
+.rb{position:relative;display:flex;gap:var(--ems-gap-md);align-items:flex-start;cursor:pointer;padding:var(--ems-padding-md);border-radius:var(--ems-corner-sm);border:var(--ems-border-width-default) solid var(--ems-border-neutral-subtle);background:var(--ems-surface-neutral-default)}
+.rb input{position:absolute;opacity:0;width:100%;height:100%;inset:0;margin:0;cursor:pointer}
+.rb__dot{width:20px;height:20px;border-radius:var(--ems-corner-max);border:var(--ems-border-width-default) solid var(--ems-border-neutral-strong);flex:none;margin-top:2px;display:flex;align-items:center;justify-content:center}
+.rb:hover{background:var(--ems-surface-neutral-elevated);border-color:var(--ems-border-primary-default)}
+.rb:has(input:checked){border-color:var(--ems-border-primary-default);background:var(--ems-surface-primary-subtlest)}
+.rb input:checked~.rb__dot{border-color:var(--ems-border-primary-default)}
+.rb input:checked~.rb__dot::after{content:'';width:10px;height:10px;border-radius:var(--ems-corner-max);background:var(--ems-surface-primary-default)}
+[data-input-modality='keyboard'] .rb:has(input:focus-visible){box-shadow:0 0 0 var(--ems-border-width-heavy) var(--ems-border-focus-default),var(--ems-fx-primary-subtle-raised)}
+.smart__cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:var(--ems-gap-lg);align-items:start}
+.smart__params,.smart__preview{display:flex;flex-direction:column;gap:var(--ems-gap-lg);min-width:0}
+.smart__preview{padding:var(--ems-padding-lg);border-radius:var(--ems-corner-sm);border:var(--ems-border-width-default) dashed var(--ems-border-primary-subtle);background:var(--ems-surface-primary-subtlest)}
+.smart__wording{max-width:none}
+.smart__wording h4{margin:var(--ems-gap-xs) 0 0}
+.smart__checks{display:flex;flex-direction:column;gap:var(--ems-gap-md)}
+.smart__hint{padding-left:0}
+.smart__hint.is-error,.smart__param.is-error legend,.smart__field .is-error .field__hint{color:var(--ems-text-error-default)}
+.smart__ph{padding:var(--ems-padding-lg);border-radius:var(--ems-corner-sm);border:var(--ems-border-width-default) dashed var(--ems-border-warning-strong);background:var(--ems-surface-warning-subtle);color:var(--ems-text-warning-default)}
+.smart__cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--ems-gap-lg)}
+.smart__side{padding:var(--ems-padding-md);border-radius:var(--ems-corner-sm);border:var(--ems-border-width-default) solid var(--ems-border-neutral-subtle);display:flex;flex-direction:column;gap:var(--ems-gap-sm);min-width:0}
+.smart__side:last-child{border-color:var(--ems-border-primary-subtle);background:var(--ems-surface-primary-subtlest)}
+.smart-chips{padding:0 0 var(--ems-padding-xs)}
+.smart-answer{color:var(--ems-text-default)}
+.msg.warn{background:var(--ems-surface-warning-subtle)}
+.dock .msg{white-space:normal}
+@media (max-width:900px){.smart__cols,.smart__cmp{grid-template-columns:minmax(0,1fr)}}
+
+/* ===== phones and small tablets ===== */
+@media (max-width:820px){
+  :root{--page-px:var(--ems-padding-md);--bar-h:60px}
+  html[data-sidebar] {--sidebar-w:0px}
+  html[data-spec='on']{--spec-w:0px!important}
+  .ems-app{bottom:var(--bar-h)}
+  .ems-sidebar{position:fixed;left:0;right:0;bottom:0;top:auto;width:100%;height:var(--bar-h);flex-direction:row;align-items:center;justify-content:space-between;padding:0 var(--ems-padding-md);gap:var(--ems-gap-md);z-index:80;border-right:0;border-top:var(--ems-border-width-default) solid var(--ems-border-neutral-subtle)}
+  .sb-brand,.sb-icon{display:none!important}
+  .sb-top{flex-direction:row;overflow:visible;gap:0}
+  .sb-items{flex-direction:row}
+  .ems-sidebar .nav-item{margin:0!important}
+  .sb-footer,[data-sidebar='collapsed'] .sb-footer{flex-direction:row!important;padding:0!important}
+  .sb-footer .grp,[data-sidebar='collapsed'] .sb-footer .grp{flex-direction:row!important}
+  /* the list of sections slides over the page */
+  .specbar{position:fixed!important;left:0;top:0;bottom:var(--bar-h);height:auto;width:min(340px,88vw)!important;transform:translateX(-105%)!important;visibility:hidden;transition:transform var(--ems-motion-duration) var(--ems-motion-easing),visibility 0s linear var(--ems-motion-duration);z-index:70;box-shadow:var(--ems-fx-neutral-strong-raised);background:var(--ems-surface-neutral-elevated)}
+  html[data-specopen='on'] .specbar{transform:none!important;visibility:visible;transition:transform var(--ems-motion-duration) var(--ems-motion-easing),visibility 0s}
+  #scrim{display:none;position:fixed;inset:0 0 var(--bar-h) 0;z-index:65;background:color-mix(in srgb,var(--ems-utility-black) 35%,transparent)}
+  html[data-specopen='on'] #scrim{display:block}
+  .navbar__sec{display:flex!important;margin-right:var(--ems-gap-sm)}
+  .navbar{gap:var(--ems-gap-sm)}
+  .crumbs{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;flex:1}
+  .profile .name{display:none}
+  .profile{padding-right:var(--ems-padding-xs)}
+  /* header: title and actions on top, key values beneath */
+  .ph__row{grid-template-columns:minmax(0,1fr) auto!important;grid-template-areas:"t e" "k k"!important;padding:var(--ems-padding-md)!important}
+  .ph__kvs{flex-wrap:wrap}
+  .t-heading{font-size:22px;line-height:28px}
+  .ctabs{gap:var(--ems-gap-xs)}.ctab{padding:0 var(--ems-padding-sm)}
+  .xsearch[data-open='true']{width:min(260px,62vw)}
+  .xs__field{width:min(260px,62vw)}
+  .card__head--box{flex-wrap:wrap}
+  .fgrid{grid-template-columns:minmax(0,1fr)}
+  .tp-row{grid-template-columns:minmax(0,1fr) auto}.tp-row .field:nth-of-type(2){grid-column:1/2}
+  .g12>div{grid-column:span 12!important}
+  .cmp2{flex-direction:column}.cmp2__a{transform:rotate(90deg);align-self:flex-start;padding:0}
+  .rc__acts{width:100%}.rc__acts .btn{flex:1}
+  .smart__opts{grid-template-columns:minmax(0,1fr)}
+  /* footer sits above the bottom bar and wraps */
+  .dock{left:0!important;right:0!important;bottom:calc(var(--bar-h) + var(--ems-padding-sm))}
+  .dock>div{flex-wrap:wrap;justify-content:center;max-width:calc(100vw - 16px);gap:var(--ems-gap-sm);padding:var(--ems-padding-sm)}
+  #snackbar{left:0!important;right:0!important;bottom:calc(var(--snack-b) + var(--bar-h))}
+  .snack{max-width:calc(100vw - 16px)}
+  .ems-page{padding-bottom:calc(var(--ems-padding-footer-clearance) + 40px)}
+  /* panels and dialogs fill the screen */
+  .sdrawer{bottom:var(--bar-h);width:100vw!important;border-left:0}
+  html[data-drawer='on'] .dock,html[data-drawer='on'] #snackbar{right:0}
+  .modal{width:calc(100vw - 16px)!important;max-height:calc(100vh - var(--bar-h) - 24px)}
+  .modal .modal__foot{flex-wrap:wrap}
+  .stepper--page{gap:var(--ems-gap-sm)}
+  .slot{height:44px}
+  .lib-item{padding:var(--ems-padding-md)}
+}
+.navbar__sec{display:none}
+@media (max-width:700px){
+  /* tables become one card per row */
+  .twrap{border:0;background:transparent;box-shadow:none;overflow:visible}
+  .twrap table,.twrap thead,.twrap tbody,.twrap tr,.twrap td{display:block;width:100%}
+  .twrap thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .twrap tr{border:var(--ems-border-width-default) solid var(--ems-border-neutral-subtle);border-radius:var(--ems-corner-sm);padding:var(--ems-padding-sm) var(--ems-padding-md);margin-bottom:var(--ems-gap-md);background:var(--ems-surface-neutral-default)}
+  .twrap td{display:flex;justify-content:space-between;align-items:center;gap:var(--ems-gap-md);padding:var(--ems-padding-xs) 0!important;border:0!important;text-align:right!important;overflow-wrap:anywhere}
+  .twrap td::before{content:attr(data-label);font-weight:700;color:var(--ems-text-muted);text-align:left;flex:none;max-width:42%}
+  .twrap td:not([data-label])::before,.twrap td[data-label='']::before{display:none}
+  .twrap td .cin{width:58%}
+  .twrap td.act{justify-content:flex-end}
+  .twrap tr.row-open{cursor:pointer}
+}
+@media (max-width:820px){.rc{grid-template-areas:"title title" "cmp cmp" "by by" "acts acts"!important}.rc__by{justify-self:start}}
+
+@media (max-width:820px){
+  .ems-app-header{display:contents}
+  .navbar{position:sticky;top:0;z-index:30;height:64px;background:var(--ems-surface-neutral-default);backdrop-filter:var(--ems-fx-frosted);-webkit-backdrop-filter:var(--ems-fx-frosted)}
+  .ph-wrap--steps{position:sticky;top:64px;z-index:29;background:var(--ems-surface-neutral-default);backdrop-filter:var(--ems-fx-frosted);-webkit-backdrop-filter:var(--ems-fx-frosted);padding-bottom:var(--ems-padding-sm)}
+  .ph-wrap--note{padding-top:var(--ems-padding-sm)}
+}
+
 </style>
 </head>
 <body>
 <div class="proto" id="proto" role="region" aria-label="Prototype controls"></div>
 <div class="ems-app">
+  <div id="scrim" data-act="spec-close" aria-hidden="true"></div>
   <aside class="ems-sidebar" id="sidebar"></aside>
   <aside class="specbar" id="specbar" style="display:none"></aside>
   <div class="ems-page-wrapper" id="wrapper">
@@ -1910,7 +2017,7 @@ button.msg--strong:hover{background:var(--ems-surface-warning-stronger)}
 <div id="floaters"></div>
 <div id="overlay"></div>
 <script>
-/* ===== sample data. Hebron Volunteer Fire Department MD is adapted from the uploaded client spec PDF. Other clients are fictional. ===== */
+/* ===== sample data. Example Harbor Volunteer Fire Department is adapted from the uploaded client spec PDF. Other clients are fictional. ===== */
 const TODAY = '12/10/2026';
 let UID = 100;
 const nid = p => p + (++UID);
@@ -1919,7 +2026,7 @@ const slug = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^
 const F = (label, value, o = {}) => ({ id: nid('f'), label, value, ...o });
 const POL = (title, body, desc = '') => ({ id: 'p-' + slug(title), tpl: 'pol', title, desc, body });
 const subst = (t, c) => String(t).replace(/\{client\}/g, c.name);
-const groupOf = (c, list) => list.map(([t, body, real, desc]) => POL(t, subst(c.real && real !== undefined ? real : body, c), desc || ''));
+const groupOf = (c, list) => list.map(([t, body, real, desc]) => attachSmart(c, POL(t, subst(c.real && real !== undefined ? real : body, c), desc || '')));
 
 const BLOCK_CATS = ['Client details', 'Payers and deposit', 'Importing and invoicing', 'Customer service', 'Billing policies', 'Programs', 'Legal', 'Shared services', 'Hospitals', 'Collections', 'Reporting', 'History'];
 const STD_BLOCKS = ['info', 'contacts', 'team', 'deposit', 'payers', 'importing', 'invoicing', 'cs', 'legal', 'billing', 'doatnt', 'nonemergency', 'shared', 'facilities', 'reporting', 'history'];
@@ -1935,7 +2042,7 @@ const STALE_DAYS = 180;
 const GENERIC = [{ tpl:'g-text', title:'Free text', icon:'text_fields', kind:'text' }, { tpl:'g-image', title:'Image', icon:'image', kind:'image' }, { tpl:'g-table', title:'Table', icon:'table_chart', kind:'table' }, { tpl:'g-divider', title:'Divider', icon:'horizontal_rule', kind:'divider' }];
 
 const PAYER_NAMES = ['Aetna', 'BlueCross BlueShield', 'Cigna', 'Humana', 'Medicare', 'Medicaid', 'Railroad Medicare', 'Tricare', 'UnitedHealthcare (UHC)', 'U.S. Department of Labor (DOL)', 'Multiplan'];
-const HEBRON_PAYERS = [['Aetna','N/A','Non par'],['BlueCross BlueShield','N/A','Non par'],['Cigna','N/A','Non par'],['Humana','N/A','Non par'],['Medicare','Y780','Par, effective 01/01/1975'],['Medicaid','303700200','Par, effective date unknown'],['Railroad Medicare','590013664','Par, effective 10/01/1997'],['Tricare','N/A','Non par'],['UnitedHealthcare (UHC)','N/A','Non par'],['U.S. Department of Labor (DOL)','N/A','Non par'],['Multiplan','','']];
+const HARBOR_PAYERS = [['Aetna','N/A','Non par'],['BlueCross BlueShield','N/A','Non par'],['Cigna','N/A','Non par'],['Humana','N/A','Non par'],['Medicare','EX-0001','Par, effective 01/01/2000'],['Medicaid','EX-0002','Par, effective date unknown'],['Railroad Medicare','EX-0003','Par, effective 10/01/2000'],['Tricare','N/A','Non par'],['UnitedHealthcare (UHC)','N/A','Non par'],['U.S. Department of Labor (DOL)','N/A','Non par'],['Multiplan','','']];
 const rowsOf = (cols, list) => list.map(r => { const o = { id: nid('r') }; cols.forEach((c, i) => o[c.k] = r[i] ?? ''); return o; });
 
 const BLOCKS = [
@@ -1954,16 +2061,16 @@ const BLOCKS = [
     build: c => { const cols = [{k:'name',l:'Contact name'},{k:'title',l:'Title'},{k:'phone',l:'Phone and fax'},{k:'cell',l:'Cell'},{k:'email',l:'Email address'},{k:'role',l:'EMSight role'}];
       return { cols, addLabel:'Add contact', note:'Use an asterisk to mark the primary contact.', rows: (c.contacts || []).map(r => ({ id:nid('r'), ...r })) }; } },
   { tpl:'team', cat:'Client details', title:'Account management team', desc:'EMS|MC billing and client success contacts', kind:'fields',
-    build: c => ({ fields:[ F('Billing team', 'Loretta Wagner', {group:'Billing team'}), F('Billing team email', 'support.billing@emsmc.com', {group:'Billing team'}),
-      F('Client success executive', 'Loretta Wagner', {group:'Client success'}), F('Client success email', 'Loretta.Wagner@emsmc.com', {group:'Client success'}) ] }) },
+    build: c => ({ fields:[ F('Billing team', 'Taylor Brooks', {group:'Billing team'}), F('Billing team email', 'support.billing@example.invalid', {group:'Billing team'}),
+      F('Client success executive', 'Taylor Brooks', {group:'Client success'}), F('Client success email', 'taylor.brooks@example.invalid', {group:'Client success'}) ] }) },
   { tpl:'deposit', cat:'Payers and deposit', title:'Deposit information', desc:'Deposit method, bank, and shared identifiers', kind:'fields',
     build: c => { const d = c.d || {}; return { fields:[ F('Deposit method', d.dep || 'iStream', {group:'Deposit'}), F('Bank', d.bank || '', {group:'Deposit'}),
       F('EIN/Tax ID', d.ein || '', {group:'Identification numbers'}), F('NPI', d.npi || '', {group:'Identification numbers'}) ] }; } },
   { tpl:'payers', cat:'Payers and deposit', title:'Payer enrollment', desc:'Payer IDs and contract status', kind:'table',
     build: c => { const cols = [{k:'payer',l:'Payer'},{k:'id',l:'ID #'},{k:'status',l:'Contract status and effective date'}];
-      return { cols, addLabel:'Add payer', rows: rowsOf(cols, c.real ? HEBRON_PAYERS : PAYER_NAMES.map(n => [n, 'N/A', 'Non par'])) }; } },
+      return { cols, addLabel:'Add payer', rows: rowsOf(cols, c.real ? HARBOR_PAYERS : PAYER_NAMES.map(n => [n, 'N/A', 'Non par'])) }; } },
   { tpl:'importing', cat:'Importing and invoicing', title:'Importing information', desc:'ePCR vendor, first date of service, import schedule', kind:'fields',
-    build: c => ({ fields:[ F('ePCR vendor', c.real ? 'ImageTrend' : '', {group:'Import setup'}), F('ePCR PDF location', c.real ? 'S:\\Elect Folders\\Hebron Volunteer Fire Department' : '', {group:'Import setup'}),
+    build: c => ({ fields:[ F('ePCR vendor', c.real ? 'Example ePCR vendor' : '', {group:'Import setup'}), F('ePCR PDF location', c.real ? 'S:\\Example Folders\\Example Harbor Volunteer Fire Department' : '', {group:'Import setup'}),
       F('First date of service for billing', c.real ? '10/01/2026' : '', {group:'Import setup'}), F('Reporting divisions', 'None', {group:'Import setup'}),
       F('Importing instructions', c.real ? 'Trips will be worked and placed on a status of \u201cReady for Billing\u201d. This will happen on a Monday through Friday schedule. Trips will import after.' : '', {group:'Instructions', full:true, long:true}) ] }) },
   { tpl:'invoicing', cat:'Importing and invoicing', title:'Invoicing requests', desc:'Special invoicing for EMS|MC and patients', kind:'fields',
@@ -1971,8 +2078,8 @@ const BLOCKS = [
   { tpl:'cs', cat:'Customer service', title:'Customer service policies', desc:'Fees, phone numbers, hardship, disputes and payment plans', kind:'group',
     build: c => ({ children: groupOf(c, [
       ['Credit card convenience fee', 'The credit card convenience fee is standard $5.'],
-      ['Customer service phone number', 'Add the customer service number for this client\u2019s pod.', 'Northeast pod: 866-721-5766'],
-      ['Client non-emergency dispatch line', 'Add the client\u2019s non-emergency dispatch line.', '410-548-4920'],
+      ['Customer service phone number', 'Add the customer service number for this client\u2019s pod.', 'Northeast pod: 866-555-0100'],
+      ['Client non-emergency dispatch line', 'Add the client\u2019s non-emergency dispatch line.', '410-555-0115'],
       ['Discount billing policy (insurance)', 'None'],
       ['Discount billing policy (patient)', 'None. Offer patients financial hardship or a payment plan as options.'],
       ['Financial hardship', 'Client accepts general letters of request for financial assistance. Supporting documents (W2, paystubs, etc.) are required. Patient should send this letter to EMS|MC. EMS|MC will forward the financial hardship request to the client by placing it on the FTP.'],
@@ -1987,7 +2094,7 @@ const BLOCKS = [
       ['Legal process', '## Attorney discount requests\nClient accepts discounts and balance reduction requests from attorneys on a case-by-case basis. EMS|MC will forward the discount request to the client by placing it on the FTP.\n## Attorney records requests\nEMS|MC will handle attorney requests for records. Client will participate in ChartSwap.'] ]) }) },
   { tpl:'membership', cat:'Programs', title:'Membership program', desc:'Subscription programs and how members are billed', kind:'text',
     build: c => ({ body: subst(c.real
-      ? '{client} participates in a membership program called \u201cAmbulance Subscriptions\u201d.\n## Enrollment\nClient will mail an application to all patients in their service area. Patients who want to join fill out the application and return it to the client. A copy of the application is in the Membership folder. Applications go to: Hebron Volunteer Fire Department, PO Box 300, Hebron, Maryland 21830.\nThe enrollment period is May 1 through April 30 every year. Example: membership on 08/01/2026 is valid through 04/30/2027. All current year enrollment is valid through 04/30/2027, no matter what the effective date is.\n## Cost\n- Family: $125. Covers whoever needs an ambulance at that address.\n- Business: $250. Covers any employees at the business who need our services.\n## Handling\n- Membership is noted after the copy of the face sheet.\n- EMS|MC will NOT manage the membership program for the client.\n- Client will send a spreadsheet to the CSE monthly. It is saved in the Membership subfolder of the client specification folder.\n- If the patient is a member, add the \u201cNo Invoice - Subscriber\u201d payor.\n- Patient group name for membership: Hebron Volunteer Fire Department MD Membership\n## If covered by the membership\n- After insurance pays, the patient is not responsible for the balance. Use \u201cWrite Off - Membership\u201d to adjust the balance to zero.\n- If the patient has no insurance or insurance denies the claim, the patient is not responsible for the balance. Use \u201cWrite Off - Membership\u201d.\n- Non-emergent and not medically necessary transports are covered. Use \u201cWrite Off - Membership\u201d if insurance denies.\n- DOAs are covered. Bill insurance if available, then use \u201cWrite Off - Membership\u201d.\n- Members are not responsible for deductible, co-pay, co-insurance, or non-covered services.\n- If insurance pays the member directly, invoice the patient for the amount of the insurance payment only and adjust the rest using \u201cWrite Off - Membership\u201d.\n- Non-members must pay all out-of-pocket amounts required by their health plan.\n## Payor order\n- 1. Insurance (liability, primary, secondary)\n- 2. No Invoice - Subscriber\n- 3. Bill Patient\nCustomer service should reach out to the client success team with questions about the membership program.'
+      ? '{client} participates in a membership program called \u201cAmbulance Subscriptions\u201d.\n## Enrollment\nClient will mail an application to all patients in their service area. Patients who want to join fill out the application and return it to the client. A copy of the application is in the Membership folder. Applications go to: Example Harbor Volunteer Fire Department, PO Box 100, Harborview, Maryland 21800.\nThe enrollment period is May 1 through April 30 every year. Example: membership on 08/01/2026 is valid through 04/30/2027. All current year enrollment is valid through 04/30/2027, no matter what the effective date is.\n## Cost\n- Family: $125. Covers whoever needs an ambulance at that address.\n- Business: $250. Covers any employees at the business who need our services.\n## Handling\n- Membership is noted after the copy of the face sheet.\n- EMS|MC will NOT manage the membership program for the client.\n- Client will send a spreadsheet to the CSE monthly. It is saved in the Membership subfolder of the client specification folder.\n- If the patient is a member, add the \u201cNo Invoice - Subscriber\u201d payor.\n- Patient group name for membership: Example Harbor Volunteer Fire Department Membership\n## If covered by the membership\n- After insurance pays, the patient is not responsible for the balance. Use \u201cWrite Off - Membership\u201d to adjust the balance to zero.\n- If the patient has no insurance or insurance denies the claim, the patient is not responsible for the balance. Use \u201cWrite Off - Membership\u201d.\n- Non-emergent and not medically necessary transports are covered. Use \u201cWrite Off - Membership\u201d if insurance denies.\n- DOAs are covered. Bill insurance if available, then use \u201cWrite Off - Membership\u201d.\n- Members are not responsible for deductible, co-pay, co-insurance, or non-covered services.\n- If insurance pays the member directly, invoice the patient for the amount of the insurance payment only and adjust the rest using \u201cWrite Off - Membership\u201d.\n- Non-members must pay all out-of-pocket amounts required by their health plan.\n## Payor order\n- 1. Insurance (liability, primary, secondary)\n- 2. No Invoice - Subscriber\n- 3. Bill Patient\nCustomer service should reach out to the client success team with questions about the membership program.'
       : 'Describe the program, how patients enroll, what it costs, and how members are billed.', c) }) },
   { tpl:'billing', cat:'Billing policies', title:'Billing policies', desc:'Core billing policies: ACR, hospice, mileage, refunds and more', kind:'group',
     build: c => ({ children: groupOf(c, [
@@ -1996,7 +2103,7 @@ const BLOCKS = [
       ['Contracted facilities and rates', 'None'],
       ['Hospice billing policy', 'If hospice denies the claim, balances will be written off. Use \u201cWrite Off - Client Request\u201d.'],
       ['Indigent and homeless patient billing policy', 'Bill any insurance that is found. Write off remaining balances using \u201cWrite Off - Homeless\u201d.\nIf no address is on the ePCR, place the trip on ACR RTP for the client to review.\nIf insurance is not provided, place the trip on the \u201cCall Pt TNT Patient Write Off\u201d track. The trip flows to Write Off - Homeless if no insurance is found.'],
-      ['Inmate billing policy', 'Add the facility name and address. Send invoices there for patients picked up at that address.', 'Wicomico County Corrections Center, 411 W Naylor Mill Rd, Salisbury, MD 21801.\nFor patients picked up at the address above, send invoices there. The facility is responsible for paying for the transport. No special rates.'],
+      ['Inmate billing policy', 'Add the facility name and address. Send invoices there for patients picked up at that address.', 'Example County Detention Center, 500 Example Rd, Harborview, MD 21800.\nFor patients picked up at the address above, send invoices there. The facility is responsible for paying for the transport. No special rates.'],
       ['Mileage information', 'Add the mileage cap. Follow the standard mileage cap procedure.', 'The mileage cap is 50 miles. Follow the standard mileage cap procedure.'],
       ['Mutual aid agreements', 'Client provides mutual aid to neighboring agencies. No contracts or special billing. Patients are billed as normal.'],
       ['Intercept billing policy', 'None'],
@@ -2016,7 +2123,7 @@ const BLOCKS = [
       ['Prior authorization', 'Not applicable. 911 emergency transports only.'] ]) }) },
   { tpl:'areares', cat:'Programs', title:'Area resident program', desc:'Discounts or write-offs for area residents', kind:'text', build: c => ({ body:'None' }) },
   { tpl:'shared', cat:'Shared services', title:'Shared services', desc:'Mailroom, payment posting and month end', kind:'fields',
-    build: c => ({ fields:[ F('Mailroom location', 'Winston Salem - EMSMC', {group:'Shared services'}), F('Payment posting requirements', 'None', {group:'Shared services'}), F('Month end requirements', 'None', {group:'Shared services'}) ] }) },
+    build: c => ({ fields:[ F('Mailroom location', 'Example Mailroom - EMSMC', {group:'Shared services'}), F('Payment posting requirements', 'None', {group:'Shared services'}), F('Month end requirements', 'None', {group:'Shared services'}) ] }) },
   { tpl:'facilities', cat:'Hospitals', title:'Facility information', desc:'Nearest hospitals and facilities', kind:'table',
     build: c => { const cols = [{k:'name',l:'Name'},{k:'addr',l:'Street address'},{k:'city',l:'City, state, zip'},{k:'phone',l:'Phone'}]; return { cols, addLabel:'Add facility', rows: rowsOf(cols, c.facilities || []) }; } },
   { tpl:'hospdata', cat:'Hospitals', title:'Hospital data information', desc:'Volume, connection type and out-of-county miles', kind:'table',
@@ -2026,7 +2133,7 @@ const BLOCKS = [
       F('Contract arrangement', '', {group:'Contract'}), F('Contract effective date', '', {group:'Contract'}), F('Commission rate', '', {group:'Contract'}), F('Agency allows payment plans', '', {group:'Contract'}), F('Net or gross monthly statement', '', {group:'Contract'}), F('EFT or paper check', '', {group:'Contract'}),
       F('Report used for placement', 'Dat file', {group:'Reports'}), F('Placement frequency', 'Monthly', {group:'Reports'}), F('Notify of placement', 'FTP', {group:'Reports'}), F('Report used for payments', 'Payment report', {group:'Reports'}), F('Payment report frequency', '2nd, 11th and 21st of every month', {group:'Reports'}), F('Notify of payments', 'FTP', {group:'Reports'}) ] }) },
   { tpl:'setoff', cat:'Collections', title:'Debt setoff (state tax garnishment)', desc:'State tax garnishment participation and file details', kind:'fields',
-    build: c => ({ fields:[ F('EMS|MC team email', 'debsetoff@emsbilling.com', {group:'Program'}), F('Participate in debt setoff', 'No', {group:'Program'}), F('Collection agency', '', {group:'Program'}), F('Minimum amount required', '', {group:'Program'}),
+    build: c => ({ fields:[ F('EMS|MC team email', 'debt.setoff@example.invalid', {group:'Program'}), F('Participate in debt setoff', 'No', {group:'Program'}), F('Collection agency', '', {group:'Program'}), F('Minimum amount required', '', {group:'Program'}),
       F('Beginning DOS for submission file', '', {group:'Submission'}), F('Submission deadline dates', '', {group:'Submission'}), F('Format for submission file', 'Excel (if applicable)', {group:'Submission'}), F('Agency code', '', {group:'Submission'}), F('Account number prefix', '', {group:'Submission'}) ] }) },
   { tpl:'garnish', cat:'Collections', title:'Wage garnishment', desc:'Handled by the collections team', kind:'fields',
     build: c => ({ fields:[ F('Use wage garnishment', 'No', {group:'Program'}), F('Started garnishment process date', '', {group:'Program'}), F('Garnishment fee amount', '', {group:'Program'}), F('Minimum amount required', '', {group:'Program'}), F('Garnishment processor', '', {group:'Program'}), F('Frequency', '', {group:'Program'}) ] }) },
@@ -2076,7 +2183,7 @@ function fromStruct(b, st, c) {
   const built = b.build ? b.build(c) : null;
   if (b.kind === 'fields') base.fields = st.fields.map(f => { const bf = built && (built.fields || []).find(x => x.label === f.label); return { id:nid('f'), tid:f.tid, label:f.label, group:f.group, value:bf ? bf.value : f.value, ...(f.edit || (bf && bf.edit) ? { edit:true } : {}), ...(f.long || (bf && bf.long) ? { long:true } : {}), ...(f.full || (bf && bf.full) ? { full:true } : {}), ...(f.custom ? { custom:true } : {}) }; });
   if (b.kind === 'table') { base.cols = clone(st.cols); base.addLabel = st.addLabel; base.rows = built && built.rows ? built.rows.map(r => { const o = { id:nid('r') }; base.cols.forEach(cl => o[cl.k] = r[cl.k] ?? ''); return o; }) : []; }
-  if (b.kind === 'group') { const seen = {}; base.children = st.children.map(p => { let id = 'p-' + slug(p.title || 'policy'); if (seen[id] || !p.title) id += '-' + nid('x'); seen[id] = 1; return { id, tpl:'pol', tid:p.tid, title:p.title, desc:p.desc, body:p.body }; }); }
+  if (b.kind === 'group') { const seen = {}; base.children = st.children.map(p => { let id = 'p-' + slug(p.title || 'policy'); if (seen[id] || !p.title) id += '-' + nid('x'); seen[id] = 1; return attachSmart(c, { id, tpl:'pol', tid:p.tid, title:p.title, desc:p.desc, body:p.body }); }); }
   if (b.kind === 'text') base.body = st.body;
   return base;
 }
@@ -2093,6 +2200,7 @@ function buildClient(o, tpls) {
   const c = Object.assign({ pod:'Midwest', tz:'Central', updated:'11/18/2026', by:'Morgan Reyes', d:{}, rev:1, draft:null, proposal:null, clientDraft:null }, o);
   if (!o.revs) c.revs = [{ n:1, at:c.updated, by:c.by, note:'Initial revision' }];
   c.sections = tpls.map(t => makeSection(t, c));
+  delete c.smart;
   return c;
 }
 const svgUri = s => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(s);
@@ -2113,47 +2221,262 @@ const FLOW2 = svgUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 2
 <rect x="60" y="150" width="130" height="40" rx="10" fill="#fff3d6" stroke="#b7791f" stroke-width="2"/><text x="125" y="175" text-anchor="middle">Not a member</text><text x="240" y="160" font-size="12" fill="#555">skip step 2</text></svg>`);
 function seedNotes() {
   return [
-    { id:'n1', cid:'hebron', to:'client', at:'12/07/2026', read:false, icon:'rate_review', text:'EMS|MC proposed 2 changes to your spec. Review them and approve or deny each one.', target:{ cid:'hebron', open:'review' } },
-    { id:'n2', cid:'hebron', to:'client', at:'10/22/2026', read:true, icon:'check_circle', text:'Your change to Billing contact email was approved and published in revision 2.', target:{ cid:'hebron', open:'revs' } },
-    { id:'n3', cid:'hebron', to:'editors', at:'12/08/2026', read:false, icon:'person_edit', text:'Ginger Phippin proposed 3 changes to Hebron Volunteer Fire Department MD.', target:{ cid:'hebron', open:'review' } }
+    { id:'n1', cid:'harbor', to:'client', at:'12/07/2026', read:false, icon:'rate_review', text:'EMS|MC proposed 2 changes to your spec. Review them and approve or deny each one.', target:{ cid:'harbor', open:'review' } },
+    { id:'n2', cid:'harbor', to:'client', at:'10/22/2026', read:true, icon:'check_circle', text:'Your change to Billing contact email was approved and published in revision 2.', target:{ cid:'harbor', open:'revs' } },
+    { id:'n3', cid:'harbor', to:'editors', at:'12/08/2026', read:false, icon:'person_edit', text:'Riley Harmon proposed 3 changes to Example Harbor Volunteer Fire Department.', target:{ cid:'harbor', open:'review' } }
   ];
 }
 function seedClients() {
-  const hebron = buildClient({ id:'hebron', name:'Hebron Volunteer Fire Department MD', state:'MD', status:'Active', pod:'Northeast', tz:'Eastern', real:true, updated:'10/21/2026', by:'Caitlin Flood',
-    d:{ dba:'Hebron Volunteer Fire Department', lbn:'Hebron Volunteer Fire Department Incorporated', waystar:'Hebron Volunteer Fire Department Incorporated dba Hebron Volunteer Fire Department (329524)', county:'Wicomico County',
-      pron:'heb-ruhn [vol-uhn-teer] [fahyuhr] [dih-pahrt-muhnt]', addr:'200 Main St, Hebron, MD 21830-1220', mail:'PO Box 300, Hebron, MD 21830-0300', bill:'PO Box 863, Lewisville, NC 27023-0863', phone:'410-749-3090',
-      resp:'911 emergency only', member:'Yes', level:'ALS2', golive:'10/15/2026', back:'10/01/2026', est:'07/03/2006', prior:'Medical Claim-Aid, 400 Market St, Denton, MD 21629', fy:'01/01 to 12/31', vol:'1,000',
-      dep:'iStream', bank:'Hebron Savings Bank, account shared', ein:'52-1361536 (not shared)', npi:'1639109069 (not shared)' },
-    contacts:[ { name:'Ginger Phippin*', title:'Ambulance captain, administration', phone:'P: (410) 726-0625', cell:'', email:'gphippin@hebronvfd.com', role:'' }, { name:'Joel Dixon', title:'', phone:'P: (410) 726-0625', cell:'', email:'jdixon1229@outlook.com', role:'' } ],
-    facilities:[ ['Peninsula Regional Med Center','100 E Carroll St','Salisbury, MD 21801','(410) 543-7056'] ],
-    recipient:'Ginger Phippin, gphippin@hebronvfd.com',
-    history:[ ['08/26/2026','','Specs draft created','','','Caitlin Flood'], ['10/21/2026','','Membership: add that membership is noted after the copy of the face sheet, with the attached screenshot','','Loretta Wagner','Caitlin Flood'] ] },
+  const harbor = buildClient({ id:'harbor', name:'Example Harbor Volunteer Fire Department', state:'MD', status:'Active', pod:'Northeast', tz:'Eastern', real:true, updated:'10/21/2026', by:'Avery Quinn',
+    d:{ dba:'Example Harbor Volunteer Fire Department', lbn:'Example Harbor Volunteer Fire Department Incorporated', waystar:'Example Harbor Volunteer Fire Department (EX-1001)', county:'Example County',
+      pron:'EG-zam-pul HAR-ber', addr:'100 Example St, Harborview, MD 21800', mail:'PO Box 100, Harborview, MD 21800', bill:'PO Box 200, Exampleton, NC 27000', phone:'410-555-0110',
+      resp:'911 emergency only', member:'Yes', level:'ALS2', golive:'10/15/2026', back:'10/01/2026', est:'07/03/2006', prior:'Example Claims Service, 400 Example Ave, Exampleton, MD 21600', fy:'01/01 to 12/31', vol:'1,000',
+      dep:'iStream', bank:'Example Savings Bank, account shared', ein:'00-0000000 (not shared)', npi:'0000000000 (not shared)' },
+    smart:{ 'estates-process':{ option:'not-pursued', params:{ proofOfDeath:['availity', 'obituary', 'death-certificate'], writeOffDays:45 } }, 'acr-return-to-provider':{ option:'review' }, 'treatment-no-transport':{ option:'not-billed' } },
+    contacts:[ { name:'Riley Harmon*', title:'Ambulance captain, administration', phone:'P: (410) 555-0111', cell:'', email:'riley.harmon@example.invalid', role:'' }, { name:'Devon Marsh', title:'', phone:'P: (410) 555-0111', cell:'', email:'devon.marsh@example.invalid', role:'' } ],
+    facilities:[ ['Example Regional Medical Center','100 Example Hospital Dr','Harborview, MD 21800','(410) 555-0113'] ],
+    recipient:'Riley Harmon, riley.harmon@example.invalid',
+    history:[ ['08/26/2026','','Specs draft created','','','Avery Quinn'], ['10/21/2026','','Membership: add that membership is noted after the copy of the face sheet, with the attached screenshot','','Taylor Brooks','Avery Quinn'] ] },
     ['info','contacts','team','deposit','payers','importing','invoicing','cs','legal','membership','billing','doatnt','nonemergency','shared','facilities','reporting','history']);
-  const info = hebron.sections[0].fields;
-  info.find(f => f.label === 'Mailing address').pending = { value:'PO Box 301, Hebron, MD 21830-0301', by:'Ginger Phippin', at:'12/08/2026' };
-  info.find(f => f.label === 'Business office phone').pending = { value:'410-749-3099', by:'Ginger Phippin', at:'12/08/2026' };
-  const ct = hebron.sections[1];
-  ct.pending = { rows: ct.rows.map(r => ({ ...r })).concat([{ id:nid('r'), name:'Sam Bell', title:'Treasurer', phone:'P: (410) 726-0631', cell:'', email:'sbell@hebronvfd.example', role:'' }]), by:'Ginger Phippin', at:'12/08/2026' };
-  hebron.rev = 2; hebron.confirmed = '03/02/2026'; hebron.sections.find(x => x.tpl === 'facilities').clientEdit = true;
-  hebron.revs = [{ n:1, at:'08/26/2026', by:'Caitlin Flood', kind:'Created', note:'Specs draft created', changes:['Client information, contacts, payers, policies and facilities added'], details:[{ block:'Whole spec', label:'Initial draft', op:'added', to:'Client information, contacts, payers, policies and facilities' }], requestedBy:'EMS|MC onboarding', approvedBy:'Caitlin Flood' }, { n:2, at:'10/21/2026', by:'Caitlin Flood', kind:'Published', note:'Added the membership note', changes:['Membership program: text changed', 'Membership program: face sheet note added'], details:[{ block:'Membership program', label:'Membership note', from:'Membership is noted by the client on the application only.', to:'Membership is noted after the copy of the face sheet.' }, { block:'Client information', label:'Membership', from:'No', to:'Yes' }], requestedBy:'Loretta Wagner', approvedBy:'Caitlin Flood' }];
-  const mi = hebron.sections.findIndex(x => x.tpl === 'membership'), di = hebron.sections.findIndex(x => x.tpl === 'doatnt');
+  const info = harbor.sections[0].fields;
+  info.find(f => f.label === 'Mailing address').pending = { value:'PO Box 101, Harborview, MD 21800', by:'Riley Harmon', at:'12/08/2026' };
+  info.find(f => f.label === 'Business office phone').pending = { value:'410-555-0119', by:'Riley Harmon', at:'12/08/2026' };
+  const ct = harbor.sections[1];
+  ct.pending = { rows: ct.rows.map(r => ({ ...r })).concat([{ id:nid('r'), name:'Sam Bell', title:'Treasurer', phone:'P: (410) 555-0114', cell:'', email:'sam.bell@example.invalid', role:'' }]), by:'Riley Harmon', at:'12/08/2026' };
+  harbor.rev = 2; harbor.confirmed = '03/02/2026'; harbor.sections.find(x => x.tpl === 'facilities').clientEdit = true;
+  harbor.revs = [{ n:1, at:'08/26/2026', by:'Avery Quinn', kind:'Created', note:'Specs draft created', changes:['Client information, contacts, payers, policies and facilities added'], details:[{ block:'Whole spec', label:'Initial draft', op:'added', to:'Client information, contacts, payers, policies and facilities' }], requestedBy:'EMS|MC onboarding', approvedBy:'Avery Quinn' }, { n:2, at:'10/21/2026', by:'Avery Quinn', kind:'Published', note:'Added the membership note', changes:['Membership program: text changed', 'Membership program: face sheet note added'], details:[{ block:'Membership program', label:'Membership note', from:'Membership is noted by the client on the application only.', to:'Membership is noted after the copy of the face sheet.' }, { block:'Client information', label:'Membership', from:'No', to:'Yes' }], requestedBy:'Taylor Brooks', approvedBy:'Avery Quinn' }];
+  const mi = harbor.sections.findIndex(x => x.tpl === 'membership'), di = harbor.sections.findIndex(x => x.tpl === 'doatnt');
   const f2 = Object.assign(makeGeneric('g-image'), { title:'Membership payor order', src:FLOW2, alt:'Flow chart: check if the patient is a member, then bill insurance, then No Invoice - Subscriber, then Bill Patient', caption:'How payors are ordered when a patient is a member' });
   const f1 = Object.assign(makeGeneric('g-image'), { title:'DOA billing decision flow', src:FLOW1, alt:'Flow chart: when the patient is pronounced deceased decides whether the trip is cancelled, billed as DOA transport, or billed at the full level of service', caption:'Which charge applies, based on when the patient is pronounced deceased' });
-  hebron.sections.splice(di + 1, 0, f1); hebron.sections.splice(mi + 1, 0, f2);
-  hebron.proposal = { by:'Morgan Reyes', at:'12/07/2026', audience:'client', note:'Match the new county rates for returned checks and refunds.', sections:clone(hebron.sections) };
-  const pc = hebron.proposal.sections, pol = (sec, id) => pc.find(x => x.tpl === sec).children.find(p => p.id === id);
+  harbor.sections.splice(di + 1, 0, f1); harbor.sections.splice(mi + 1, 0, f2);
+  harbor.proposal = { by:'Morgan Reyes', at:'12/07/2026', audience:'client', note:'Match the new county rates for returned checks and refunds.', sections:clone(harbor.sections) };
+  const pc = harbor.proposal.sections, pol = (sec, id) => pc.find(x => x.tpl === sec).children.find(p => p.id === id);
   pol('cs', 'p-returned-check-fee').body = '$40';
   pol('billing', 'p-refunds-policy').body = 'Follow standard procedure. Do not issue refunds of $9.99 or less to patients or commercial payers, unless specifically requested.';
   const mk = (o, tpls, extra = {}) => buildClient(Object.assign({ contacts:[{ name:o.contact + '*', title:'Billing contact', phone:o.d.phone, cell:'', email:o.email, role:'' }], recipient:o.contact + ', ' + o.email, facilities:[['Example Regional Medical Center','1200 Regional Pkwy', o.city,'(309) 555-0150']], history:[] }, o, extra), tpls);
-  const ridge = mk({ id:'ridge', name:'Example Ridge EMS', state:'IL', status:'Active', city:'Peoria, IL 61602', contact:'Chris Alvarez', email:'billing@ridge.example', updated:'11/18/2026', d:{ county:'Peoria', addr:'210 Ridge Rd, Peoria, IL 61602', bill:'PO Box 90, Peoria, IL 61601', phone:'309-555-0120', golive:'03/01/2024', est:'09/17/2021', vol:'2,390' } }, ['info','contacts','payers','billing','doatnt','facilities']);
+  const ridge = mk({ id:'ridge', name:'Example Ridge EMS', state:'IL', status:'Active', city:'Peoria, IL 61602', contact:'Chris Alvarez', email:'billing@ridge.example', updated:'11/18/2026', d:{ county:'Peoria', addr:'210 Ridge Rd, Peoria, IL 61602', bill:'PO Box 90, Peoria, IL 61601', phone:'309-555-0120', golive:'03/01/2024', est:'09/17/2021', vol:'2,390' }, smart:{ 'estates-process':{ option:'pursued', params:{ balanceThreshold:500, proofOfDeath:['death-certificate'], writeOffDays:1095 } }, 'acr-return-to-provider':{ option:'non-review' } } }, ['info','contacts','payers','legal','billing','doatnt','facilities']);
   const lake = mk({ id:'lake', name:'Example Lake Ambulance', state:'IL', status:'Setting up', city:'Waukegan, IL 60085', contact:'Jordan Pike', email:'billing@lake.example', updated:'12/09/2026', d:{ county:'Lake', addr:'44 Lakeshore Dr, Waukegan, IL 60085', phone:'847-555-0133' } }, ['info']);
-  const prairie = mk({ id:'prairie', name:'Example Prairie Fire District', state:'WI', status:'Active', city:'Madison, WI 53703', contact:'Sam Okafor', email:'billing@prairie.example', updated:'10/27/2026', d:{ county:'Dane', addr:'9 Prairie Ln, Madison, WI 53703', phone:'608-555-0166', golive:'06/01/2025', est:'01/15/2010', vol:'3,120', member:'Yes' } }, ['info','contacts','payers','importing','cs','membership','billing','facilities']);
+  const prairie = mk({ id:'prairie', name:'Example Prairie Fire District', state:'WI', status:'Active', city:'Madison, WI 53703', contact:'Sam Okafor', email:'billing@prairie.example', updated:'10/27/2026', d:{ county:'Dane', addr:'9 Prairie Ln, Madison, WI 53703', phone:'608-555-0166', golive:'06/01/2025', est:'01/15/2010', vol:'3,120', member:'Yes' }, smart:{ 'estates-process':{ option:'custom', customText:'Client pursues estates only for patients who lived outside the district.\n## Process\n- Send the family a letter requesting insurance information.\n- Send every estate write-off to the client for approval before the trip is adjusted.' }, 'acr-return-to-provider':{ option:'undecided' } } }, ['info','contacts','payers','importing','cs','membership','billing','facilities']);
   lake.rev = 0; lake.revs = [];
-  prairie.proposal = { by:'Morgan Reyes', at:'12/09/2026', audience:'senior', note:'Add the area resident program', sections:clone(prairie.sections).concat([makeSection('areares', prairie)]) };
   ridge.confirmed = '10/20/2026'; prairie.confirmed = '07/15/2026'; lake.confirmed = '';
   { const v1 = ensureStruct('shared'); TPL_PREV.shared = clone(v1); TPL_HIST.shared = { 1:clone(v1) }; const v2 = clone(v1); v2.fields.push({ tid:nid('t'), label:'Courier pickup time', group:'Shared services', value:'' }); TPL_STRUCT.shared = v2; TPL_UPD.shared = '12/01/2026'; TPL_VER.shared = 2; }
-  return [hebron, ridge, lake, prairie];
+  return [harbor, ridge, lake, prairie];
 }
+
+/* ===== policy answers: each question has a few answers, and each answer has wording that is filled in from details ===== */
+const CATALOG = { templates:[], updates:[], errors:[], applied:[] };
+const ID_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/, PARAM_RE = /^[A-Za-z][A-Za-z0-9]*$/;
+const PARAM_TYPES = ['multiselect', 'integer', 'text', 'select'];
+const FILTER_TYPE = { list:'multiselect', duration:'integer', usd:'integer' };
+const FILTERS = {
+  list(ids, p) {
+    const order = (p.choices || []).map(c => c.id), t = [...(ids || [])].sort((a, b) => order.indexOf(a) - order.indexOf(b)).map(id => { const c = (p.choices || []).find(x => x.id === id); return c ? c.text : id; });
+    if (!t.length) return '';
+    const s = t.length === 1 ? t[0] : t.length === 2 ? t[0] + ' or ' + t[1] : t.slice(0, -1).join(', ') + ', or ' + t[t.length - 1];
+    return s.charAt(0).toUpperCase() + s.slice(1);
+  },
+  duration(n) { n = +n; if (n % 365 === 0) { const y = n / 365; return y + (y === 1 ? ' year' : ' years'); } return n + (n === 1 ? ' day' : ' days'); },
+  usd(n) { return '$' + String(Math.trunc(+n)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+};
+const paramHas = (p, v) => p.type === 'multiselect' ? Array.isArray(v) && v.length > 0 : v !== null && v !== undefined && v !== '';
+const emptyValue = p => p.type === 'multiselect' ? [] : null;
+const defaultValue = p => p.default !== undefined ? clone(p.default) : emptyValue(p);
+const rangeMsg = p => p.type === 'integer' ? `Enter a whole number${p.min !== undefined && p.max !== undefined ? ' from ' + p.min + ' to ' + p.max : p.min !== undefined ? ' of at least ' + p.min : ''}` : `${p.label} is not valid`;
+function validValue(p, v) {
+  if (!paramHas(p, v)) return true;
+  if (p.type === 'integer') return Number.isInteger(v) && (p.min === undefined || v >= p.min) && (p.max === undefined || v <= p.max);
+  if (p.type === 'multiselect') return Array.isArray(v) && v.every(id => p.choices.some(c => c.id === id));
+  if (p.type === 'select') return p.choices.some(c => c.id === v);
+  return typeof v === 'string';
+}
+const LINE_DIRECTIVE = /^\{([?!])(\w+)\}/, PLACEHOLDER = /\{(\w+)(?:\|(\w+))?\}/g;
+function checkTemplate(t, where) {
+  const errs = [], e = m => errs.push(where + ': ' + m);
+  if (!t || typeof t !== 'object') { e('is not an object'); return errs; }
+  if (typeof t.id !== 'string' || !ID_RE.test(t.id)) e('id must be lowercase words joined by dashes');
+  if (!Number.isInteger(t.version) || t.version < 1) e('version must be a whole number of at least 1');
+  ['block', 'policy', 'title', 'question'].forEach(k => { if (typeof t[k] !== 'string' || !t[k].trim()) e(k + ' is required text'); });
+  if (typeof t.block === 'string' && t.block.trim() && !blockDef(t.block)) e(`block "${t.block}" is not a block in this prototype`);
+  if (!Array.isArray(t.options) || !t.options.length) { e('options must be a list with at least one option'); return errs; }
+  const seen = new Set();
+  t.options.forEach((o, i) => {
+    const oe = m => e(`option ${i + 1}${o && o.id ? ' (' + o.id + ')' : ''}: ${m}`);
+    if (!o || typeof o !== 'object') return oe('is not an object');
+    if (typeof o.id !== 'string' || !ID_RE.test(o.id)) oe('id must be lowercase words joined by dashes'); else if (seen.has(o.id)) oe('id is used twice'); else seen.add(o.id);
+    ['label', 'short'].forEach(k => { if (typeof o[k] !== 'string' || !o[k].trim()) oe(k + ' is required text'); });
+    if (o.unstructured && o.incomplete) oe('cannot be both unstructured and incomplete');
+    if (o.unstructured || o.incomplete) { if (o.template !== undefined) oe('must not have a template'); if (o.params && o.params.length) oe('must not have params'); return; }
+    if (typeof o.template !== 'string' || !o.template.trim()) oe('template is required text');
+    if (!Array.isArray(o.params)) { oe('params must be a list (use [] when there are none)'); return; }
+    const defs = new Map();
+    o.params.forEach((p, j) => {
+      const pe = m => oe(`param ${j + 1}${p && p.id ? ' (' + p.id + ')' : ''}: ${m}`);
+      if (!p || typeof p !== 'object') return pe('is not an object');
+      if (typeof p.id !== 'string' || !PARAM_RE.test(p.id)) pe('id must be a word of letters and digits'); else if (defs.has(p.id)) pe('id is used twice'); else defs.set(p.id, p);
+      if (!PARAM_TYPES.includes(p.type)) pe('type must be one of ' + PARAM_TYPES.join(', '));
+      if (typeof p.label !== 'string' || !p.label.trim()) pe('label is required text');
+      if (p.required !== undefined && typeof p.required !== 'boolean') pe('required must be true or false');
+      if (p.type === 'multiselect' || p.type === 'select') {
+        if (!Array.isArray(p.choices) || !p.choices.length) pe('choices must be a list with at least one choice');
+        else { const cs = new Set(); p.choices.forEach(c => { if (!c || typeof c.id !== 'string' || typeof c.label !== 'string' || typeof c.text !== 'string') pe('every choice needs id, label and text'); else if (cs.has(c.id)) pe(`choice id "${c.id}" is used twice`); else cs.add(c.id); }); }
+      }
+      if (p.type === 'integer') {
+        ['min', 'max'].forEach(k => { if (p[k] !== undefined && !Number.isInteger(p[k])) pe(k + ' must be a whole number'); });
+        if (p.min !== undefined && p.max !== undefined && p.min > p.max) pe('min is larger than max');
+      }
+      if (p.default !== undefined && !validValue(p, p.default)) pe('default is not a valid value for this parameter');
+    });
+    if (typeof o.template === 'string') o.template.split('\n').forEach((line, n) => {
+      const d = LINE_DIRECTIVE.exec(line);
+      if (d && !defs.has(d[2])) oe(`template line ${n + 1} uses {${d[1]}${d[2]}} but there is no param "${d[2]}"`);
+      line.replace(PLACEHOLDER, (m, id, f) => {
+        const p = defs.get(id);
+        if (!p) { oe(`template line ${n + 1} uses {${id}} but there is no param "${id}"`); return m; }
+        if (f && !FILTERS[f]) oe(`template line ${n + 1} uses an unknown filter "${f}" (known: ${Object.keys(FILTERS).join(', ')})`);
+        else if (f && FILTER_TYPE[f] !== p.type) oe(`template line ${n + 1}: filter "${f}" needs a ${FILTER_TYPE[f]} param, but "${id}" is ${p.type}`);
+        else if (!f && p.type === 'multiselect') oe(`template line ${n + 1}: {${id}} is a multiselect and needs the list filter`);
+        return m;
+      });
+      if (/\{[^}]*$/.test(line) || /^[^{]*\}/.test(line)) oe(`template line ${n + 1} has an unmatched brace`);
+    });
+  });
+  if (t.options.filter(o => o && o.unstructured).length !== 1) e('needs exactly one unstructured (custom wording) option');
+  if (t.options.filter(o => o && o.incomplete).length !== 1) e('needs exactly one incomplete (not decided yet) option');
+  if (t.defaultOption !== undefined && !seen.has(t.defaultOption)) e(`defaultOption "${t.defaultOption}" is not an option id`);
+  return errs;
+}
+function applyUpdate(t, u) {
+  const n = clone(t); n.version = u.version; n.demo = !!u.demo; n.updateNote = u.summary || '';
+  n.options.forEach(o => { const add = u.appendLines && u.appendLines[o.id]; if (add && typeof o.template === 'string') o.template += '\n' + add; });
+  return n;
+}
+const BAD_DEMO_TEMPLATE = { id:'broken-demo', version:0, block:'legal', policy:'p-broken-demo', title:'Broken demo entry', question:'',
+  options:[{ id:'yes', label:'Yes', short:'Yes', params:[{ id:'days', type:'integer', label:'Days', min:5, max:1, default:50 }], template:'Wait {days|list} days, then {missing}.' }, { id:'yes', label:'Again', short:'Again', params:[], template:'x' }] };
+function loadCatalog(text, injectBad) {
+  const res = { templates:[], updates:[], errors:[], applied:[] };
+  let raw; try { raw = JSON.parse(text); } catch (err) { res.errors.push('The template catalog is not valid JSON: ' + err.message); return res; }
+  if (!raw || raw.format !== 'smart-select-catalog/1') res.errors.push('The template catalog format must be "smart-select-catalog/1".');
+  const list = Array.isArray(raw && raw.templates) ? raw.templates.slice() : (res.errors.push('The template catalog needs a "templates" list.'), []);
+  if (injectBad) list.push(clone(BAD_DEMO_TEMPLATE));
+  const ids = new Set(), pols = new Set();
+  list.forEach((t, i) => {
+    const where = `Template ${i + 1}${t && t.id ? ' "' + t.id + '"' : ''}`, errs = checkTemplate(t, where);
+    if (t && t.id && ids.has(t.id)) errs.push(where + ': id is used twice');
+    if (t && t.policy && pols.has(t.policy)) errs.push(where + ': policy is already used by another template');
+    if (t && t.id) ids.add(t.id); if (t && t.policy) pols.add(t.policy);
+    if (errs.length) res.errors.push(...errs); else res.templates.push(t);
+  });
+  (Array.isArray(raw && raw.updates) ? raw.updates : []).forEach((u, i) => {
+    const t = res.templates.find(x => u && x.id === u.templateId), where = `Update ${i + 1}${u && u.templateId ? ' for "' + u.templateId + '"' : ''}`;
+    if (!t) { if (u && ids.has(u.templateId)) res.errors.push(where + ': its template has errors, so the update is ignored'); else res.errors.push(where + ': there is no such template'); return; }
+    if (!Number.isInteger(u.version) || u.version <= t.version) { res.errors.push(where + ': version must be higher than the template version ' + t.version); return; }
+    const n = applyUpdate(t, u), errs = checkTemplate(n, where);
+    if (errs.length) res.errors.push(...errs); else res.updates.push({ ...u, result:n });
+  });
+  return res;
+}
+const tplById = id => CATALOG.templates.find(t => t.id === id);
+const tplForPolicy = pid => CATALOG.templates.find(t => t.policy === pid && !t.hidden);
+const optOf = (t, id) => t.options.find(o => o.id === id);
+const smartT = p => p && p.smart ? tplById(p.smart.templateId) : null;
+const placeholderText = t => `Not decided yet. Choose an answer to “${t.question}” to add the wording.`;
+function renderTemplateText(o, params) {
+  const defs = Object.fromEntries(o.params.map(p => [p.id, p])), out = [];
+  for (let line of o.template.split('\n')) {
+    const d = LINE_DIRECTIVE.exec(line);
+    if (d) { if ((d[1] === '?') !== paramHas(defs[d[2]], params[d[2]])) continue; line = line.slice(d[0].length); }
+    out.push(line.replace(PLACEHOLDER, (m, id, f) => {
+      const p = defs[id], v = params[id]; if (!p) return m;
+      if (!paramHas(p, v)) return `[${p.summary || p.label} needed]`;
+      return f ? FILTERS[f](v, p) : String(v);
+    }));
+  }
+  return out.join('\n');
+}
+function renderSel(t, sel) {
+  const o = optOf(t, sel.optionId);
+  return o.unstructured ? (sel.customText || '') : o.incomplete ? placeholderText(t) : renderTemplateText(o, sel.params);
+}
+function makeSel(t, optionId, params = {}, extra = {}) {
+  const o = optOf(t, optionId), p = {};
+  (o.params || []).forEach(d => { p[d.id] = d.id in params ? params[d.id] : defaultValue(d); });
+  const sel = { templateId:t.id, templateVersion:t.version, optionId, params:p, note:extra.note || '', stamp:extra.stamp === undefined ? null : extra.stamp };
+  if (o.unstructured) sel.customText = extra.customText || '';
+  if (extra.stash) sel.stash = extra.stash; if (extra.parked) sel.parked = extra.parked;
+  sel.renderedText = renderSel(t, sel); return sel;
+}
+function selIssues(t, sel) {
+  const o = optOf(t, sel.optionId), out = [];
+  (o.params || []).forEach(d => { const v = sel.params[d.id]; if (!paramHas(d, v)) { if (d.required) out.push({ id:d.id, msg:`${d.label} is required` }); } else if (!validValue(d, v)) out.push({ id:d.id, msg:rangeMsg(d) }); });
+  return out;
+}
+/* Switching option keeps values for params that exist in both options, parks the rest so switching back restores them,
+   and stashes custom text so it can be restored. Returns the next selection and a report for the compare dialog. */
+function switchSel(t, cur, toId) {
+  const from = optOf(t, cur.optionId), to = optOf(t, toId), rep = { kept:[], restored:[], parked:[], stashedCustom:false, restoredCustom:false, customFromCurrent:false };
+  const stash = { ...(cur.stash || {}) }, parked = { ...(cur.parked || {}) }, params = {};
+  if (from.unstructured && cur.customText) { stash.customText = cur.customText; rep.stashedCustom = true; }
+  (to.params || []).forEach(d => {
+    if (d.id in cur.params && paramHas(d, cur.params[d.id]) && validValue(d, cur.params[d.id])) { params[d.id] = clone(cur.params[d.id]); rep.kept.push(d); }
+    else if (parked[d.id] !== undefined && paramHas(d, parked[d.id]) && validValue(d, parked[d.id])) { params[d.id] = parked[d.id]; rep.restored.push(d); }
+    else params[d.id] = d.id in cur.params && !paramHas(d, cur.params[d.id]) && !d.default ? emptyValue(d) : defaultValue(d);
+    delete parked[d.id];
+  });
+  (from.params || []).forEach(d => { if (!(to.params || []).some(x => x.id === d.id) && paramHas(d, cur.params[d.id])) { parked[d.id] = cur.params[d.id]; rep.parked.push(d); } });
+  let customText;
+  if (to.unstructured) {
+    if (stash.customText !== undefined) { customText = stash.customText; delete stash.customText; rep.restoredCustom = true; }
+    else { customText = from.incomplete ? '' : cur.renderedText; rep.customFromCurrent = !from.incomplete; }
+  }
+  const sel = makeSel(t, toId, params, { note:cur.note, stamp:'human-corrected', customText, stash:Object.keys(stash).length ? stash : undefined, parked:Object.keys(parked).length ? parked : undefined });
+  return { sel, rep };
+}
+const fmtParam = (d, v) => !paramHas(d, v) ? 'none' : d.type === 'multiselect' ? (d.choices.filter(c => v.includes(c.id)).map(c => c.label).join(', ')) : d.type === 'select' ? (d.choices.find(c => c.id === v) || { label:v }).label : d.prefix === '$' ? FILTERS.usd(v) : String(v);
+function describeSel(t, a, b) {
+  const ao = optOf(t, a.optionId), o = optOf(t, b.optionId), parts = [];
+  if (a.optionId !== b.optionId) parts.push(`${ao.short} → ${o.short}`);
+  if (o.unstructured) { if (a.optionId === b.optionId && (a.customText || '') !== (b.customText || '')) parts.push('custom wording edited'); }
+  else (o.params || []).forEach(d => {
+    const name = d.summary || d.label.toLowerCase(), nv = b.params[d.id], unit = d.unit ? ' ' + d.unit : '';
+    if (!(ao.params || []).some(x => x.id === d.id)) { if (paramHas(d, nv)) parts.push(`${name} ${fmtParam(d, nv)}${unit}`); return; }
+    const ov = a.params[d.id]; if (JSON.stringify(ov ?? null) === JSON.stringify(nv ?? null)) return;
+    if (d.type === 'multiselect') { const add = (nv || []).filter(x => !(ov || []).includes(x)), del = (ov || []).filter(x => !(nv || []).includes(x)), lab = id => d.choices.find(c => c.id === id).label;
+      parts.push(`${name}: ${[add.length && 'added ' + add.map(lab).join(', '), del.length && 'removed ' + del.map(lab).join(', ')].filter(Boolean).join(', ')}`); }
+    else parts.push(`${name} ${fmtParam(d, ov)} → ${fmtParam(d, nv)}${unit}`);
+  });
+  if ((a.note || '') !== (b.note || '')) parts.push('note edited');
+  if (a.templateVersion !== b.templateVersion) parts.push(`template version ${a.templateVersion} → ${b.templateVersion}`);
+  return parts;
+}
+function smartLines(oldList, newList) {
+  const out = [], A = new Map(oldList.map(s => [s.id, s]));
+  newList.forEach(s => { const o = A.get(s.id); if (!o || s.kind !== 'group' || o.kind !== 'group') return;
+    s.children.forEach(p => { const q = o.children.find(x => x.id === p.id), t = smartT(p); if (!q || !q.smart || !p.smart || q.smart.templateId !== p.smart.templateId || !t) return;
+      const parts = describeSel(t, q.smart, p.smart); if (parts.length) out.push(`${p.title}: ${parts.join('; ')}`); }); });
+  return out;
+}
+const isSmartPair = (o, p) => !!(o && o.smart && p.smart && o.smart.templateId === p.smart.templateId && smartT(p));
+function smartCounts(list) {
+  const c = { structured:0, custom:0, undecided:0 };
+  list.forEach(s => { if (s.kind === 'group') s.children.forEach(p => { const t = smartT(p), o = t && optOf(t, p.smart.optionId); if (!o) return; if (o.unstructured) c.custom++; else if (o.incomplete) c.undecided++; else c.structured++; }); });
+  return c;
+}
+function smartBlockers(list) {
+  const out = [];
+  list.forEach(s => { if (s.kind === 'group') s.children.forEach(p => { const t = smartT(p); if (!t) return; const issues = selIssues(t, p.smart); if (issues.length) out.push({ p, issues }); }); });
+  return out;
+}
+function attachSmart(c, p) {
+  const t = tplForPolicy(p.id); if (!t) return p;
+  const seed = c.smart && c.smart[t.id];
+  p.smart = seed ? makeSel(t, seed.option, seed.params || {}, { stamp:seed.stamp, customText:seed.customText, note:seed.note }) : makeSel(t, t.defaultOption || 'undecided', {}, { stamp:null });
+  p.body = p.smart.renderedText; return p;
+}
+const cap1 = s => String(s).charAt(0).toUpperCase() + String(s).slice(1);
+
+
+const CATALOG_TEXT = "{\"format\":\"smart-select-catalog/1\",\"catalogVersion\":1,\"templates\":[{\"id\":\"estates-process\",\"version\":1,\"block\":\"legal\",\"policy\":\"p-estates-process\",\"title\":\"Estates process\",\"question\":\"Does the client pursue estates?\",\"defaultOption\":\"undecided\",\"options\":[{\"id\":\"not-pursued\",\"label\":\"Does not pursue estates\",\"short\":\"Does not pursue\",\"params\":[{\"id\":\"proofOfDeath\",\"type\":\"multiselect\",\"label\":\"Proof of death\",\"summary\":\"proof of death\",\"required\":true,\"hint\":\"Which proof the client accepts. Choose at least one.\",\"choices\":[{\"id\":\"availity\",\"label\":\"Availity check\",\"text\":\"Availity check\"},{\"id\":\"obituary\",\"label\":\"Obituary\",\"text\":\"obituary\"},{\"id\":\"death-certificate\",\"label\":\"Death certificate\",\"text\":\"death certificate\"}]},{\"id\":\"writeOffDays\",\"type\":\"integer\",\"label\":\"Write-off wait\",\"summary\":\"write-off wait\",\"required\":true,\"default\":45,\"min\":1,\"max\":3650,\"unit\":\"days\",\"hint\":\"Days to wait before the trip is adjusted to Write Off - Deceased.\"}],\"template\":\"Client does not pursue estates.\\n## Proof of death\\n- {proofOfDeath|list}\\n## Process\\n- File the patient’s insurance per normal processes and add the “No Invoice - Estates” payor above “Bill Patient” in the patient tab.\\n- If no insurance information is provided, use the “DOA - Insurance Attempt” track to send a letter to the patient’s family requesting insurance information.\\n- If there are multiple trips, only one trip should have the step “No Bill Sent”. Change the other trips to “Sent Letter”.\\n- If no information is received, adjust the trip to “Write Off - Deceased” after {writeOffDays|duration}.\"},{\"id\":\"pursued\",\"label\":\"Pursues estates\",\"short\":\"Pursues\",\"params\":[{\"id\":\"balanceThreshold\",\"type\":\"integer\",\"label\":\"Pursue only balances over\",\"summary\":\"balance threshold\",\"required\":false,\"min\":1,\"max\":1000000,\"prefix\":\"$\",\"hint\":\"Leave blank to pursue estates for any balance. Seen in stored specs: $25, $500, $1,000.\"},{\"id\":\"proofOfDeath\",\"type\":\"multiselect\",\"label\":\"Proof of death\",\"summary\":\"proof of death\",\"required\":true,\"default\":[\"death-certificate\"],\"hint\":\"Stored specs that pursue estates all require a death certificate.\",\"choices\":[{\"id\":\"availity\",\"label\":\"Availity check\",\"text\":\"Availity check\"},{\"id\":\"obituary\",\"label\":\"Obituary\",\"text\":\"obituary\"},{\"id\":\"death-certificate\",\"label\":\"Death certificate\",\"text\":\"death certificate\"}]},{\"id\":\"writeOffDays\",\"type\":\"integer\",\"label\":\"Write-off wait\",\"summary\":\"write-off wait\",\"required\":true,\"default\":1095,\"min\":1,\"max\":3650,\"unit\":\"days\",\"hint\":\"Days to wait before the trip is adjusted to Write Off - Deceased. 1,095 days is 3 years, the usual wait in stored specs.\"}],\"template\":\"{?balanceThreshold}Client pursues estates for any balance over {balanceThreshold|usd}.\\n{!balanceThreshold}Client pursues estates.\\n## Proof of death\\n- {proofOfDeath|list} required\\n## Process\\n- File the patient’s insurance per normal processes and add the “No Invoice - Estates” payor above “Bill Patient” in the patient tab.\\n- If no insurance information is provided, use the “Estates Information Review” track to send a letter to the patient’s family requesting a copy of the patient’s death certificate and insurance information.\\n- If there are multiple trips, only one trip should have the step “No Bill Sent”. Change the other trips to “Sent Letter”.\\n- If no information is received, adjust the trip to “Write Off - Deceased” after {writeOffDays|duration}.\\n- If there is no estate, the standard process is to adjust the trip to “Write Off - Deceased”.\\n{?balanceThreshold}- If the balance is less than {balanceThreshold|usd}, the standard process is to adjust the trip to “Write Off - Deceased”.\"},{\"id\":\"custom\",\"label\":\"Custom wording\",\"short\":\"Custom wording\",\"unstructured\":true,\"description\":\"Wording that is unique to this client. It stays free text and is counted as unstructured.\"},{\"id\":\"undecided\",\"label\":\"Not decided yet\",\"short\":\"Not decided yet\",\"incomplete\":true,\"description\":\"Saved as an open question. The policy shows a placeholder and counts as incomplete.\"}]},{\"id\":\"acr-return-to-provider\",\"version\":1,\"block\":\"billing\",\"policy\":\"p-acr-return-to-provider-billing-policy\",\"title\":\"ACR return to provider billing policy\",\"question\":\"How are ACR return to provider trips handled?\",\"defaultOption\":\"review\",\"options\":[{\"id\":\"non-review\",\"label\":\"Non-review: process per normal\",\"short\":\"Non-review\",\"params\":[],\"template\":\"ACR non-review. Process ACR return to provider per normal.\"},{\"id\":\"review\",\"label\":\"Review per post go-live protocol\",\"short\":\"Review\",\"params\":[],\"template\":\"ACR RTP with review per post go-live protocol.\"},{\"id\":\"none\",\"label\":\"None\",\"short\":\"None\",\"params\":[],\"template\":\"None\"},{\"id\":\"custom\",\"label\":\"Custom wording\",\"short\":\"Custom wording\",\"unstructured\":true,\"description\":\"For example extra rules for inter-facility or specialty care trips.\"},{\"id\":\"undecided\",\"label\":\"Not decided yet\",\"short\":\"Not decided yet\",\"incomplete\":true}]},{\"id\":\"treatment-no-transport\",\"version\":1,\"block\":\"doatnt\",\"policy\":\"p-treatment-no-transport-tnt-billing-policy\",\"title\":\"Treatment no transport (TNT) billing policy\",\"question\":\"Does the client bill treatment no transport (TNT)?\",\"defaultOption\":\"not-billed\",\"options\":[{\"id\":\"not-billed\",\"label\":\"Does not bill TNT\",\"short\":\"Does not bill\",\"params\":[],\"template\":\"Client does not bill for treatment no transport services. Cancel the trip.\"},{\"id\":\"custom\",\"label\":\"Custom wording\",\"short\":\"Custom wording\",\"unstructured\":true,\"description\":\"Use this when the client bills TNT. Billing rules differ for each client.\"},{\"id\":\"undecided\",\"label\":\"Not decided yet\",\"short\":\"Not decided yet\",\"incomplete\":true}]}]}";
+Object.assign(CATALOG, loadCatalog(CATALOG_TEXT, false));
 
 (() => {
 const $ = (s, r = document) => r.querySelector(s);
@@ -2162,23 +2485,28 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&
 const ico = (n, c = '') => `<span class="ico ${c}" aria-hidden="true">${n}</span>`;
 const PODS = ['Midwest', 'Northeast', 'South', 'West'], TZS = ['Eastern', 'Central', 'Mountain', 'Pacific'];
 const ME = { name:'Joseph Kluge', ini:'JK' };
-const ROLE_LABEL = { biller:'Biller', client:'Client', specialist:'Specialist', senior:'Senior specialist' };
-const ACTOR = { biller:'Joseph Kluge', client:'Ginger Phippin', specialist:'Morgan Reyes', senior:'Joseph Kluge' };
-const CLIENT_USER_CID = 'hebron';
-const E2_LINK = '#/clients/hebron/p-treatment-no-transport-tnt-billing-policy';
+const ROLE_LABEL = { biller:'Biller', client:'Client', specialist:'Specialist', sme:'SME', admin:'Admin' };
+const ACTOR = { biller:'Jordan Avery', client:'Riley Harmon', specialist:'Morgan Reyes', sme:'Sam Whitaker', admin:'Alex Okoro' };
+const CLIENT_USER_CID = 'harbor';
+const E2_LINK = '#/clients/harbor/p-treatment-no-transport-tnt-billing-policy';
 let CLIENTS = seedClients();
 let NOTES = seedNotes();
 
 const S = {
-  role:'biller', view:'list', cid:null, appCollapsed:false, openGroups:new Set(), closedGroups:new Set(), catMin:new Set(), drawer:null, landTab:'clients', shut:new Set(), qFilter:null, sbMin:{ page:false, add:false }, blockFrom:'', rteMin:true, leftTab:'page', insertAt:null,
+  role:'biller', view:'list', cid:null, appCollapsed:false, openGroups:new Set(), closedGroups:new Set(), catMin:new Set(), drawer:null, specOpen:false, landTab:'clients', shut:new Set(), qFilter:null, sbMin:{ page:false, add:false }, blockFrom:'', rteMin:true, leftTab:'page', insertAt:null,
   query:'', hitIdx:0, lastHit:-1, results:[], listQuery:'', searchOpen:false,
   edit:null, nc:null, modal:null, modalMin:false, menu:null, snack:null, drag:null, dropAt:null, retId:null, mode:'e2-light', spacing:'default'
 };
 const narrow = window.matchMedia('(max-width:1199px)');
 const client = () => CLIENTS.find(c => c.id === S.cid);
 const secs = () => S.edit ? S.edit.draft : client().sections;
-const isSpec = () => S.role === 'specialist' || S.role === 'senior';
-const isSenior = () => S.role === 'senior';
+/* who may do what. One table, so no other code tests a role name for these rules (the Figma design:
+   a specialist edits and publishes alone and accepts client answers; an SME only reads here; an admin manages building blocks) */
+const PERMS = { specialist:{ edit:1, publish:1, review:1, send:1 }, admin:{ library:1 } };
+const can = k => !!(PERMS[S.role] && PERMS[S.role][k]);
+const isSpec = () => can('edit');
+const canLibrary = () => can('library');
+const isSenior = () => can('publish');
 const who = () => ACTOR[S.role];
 const editSpec = () => S.edit && isSpec();
 
@@ -2251,7 +2579,7 @@ function reviewItems(scope) {
   const out = [];
   (scope === 'all' ? CLIENTS : [CLIENTS.find(x => x.id === scope)]).forEach(c => {
     if (!c) return;
-    if (S.role === 'client' && c.id !== CLIENT_USER_CID) return; if (S.role === 'biller') return;
+    if (S.role === 'client' && c.id !== CLIENT_USER_CID) return; if (!isSpec() && S.role !== 'client') return;
     pendingList(c).forEach(it => { if (S.role === 'client' && !(it.type === 'proposal' && it.audience === 'client')) return; out.push({ c, it, act:isMineToAct(c, it) }); });
   });
   return out;
@@ -2390,7 +2718,7 @@ function cloneSection(src, c = client()) {
 
 /* ---------- app sidebar + header ---------- */
 const collapsed = () => true;
-const settingsMenu = () => `<div class="menu menu--set" role="menu" data-for="settings" data-pos="right"><p class="menu__h">Prototype</p><p class="menu__s">View as</p>${[['biller', 'Biller'], ['client', 'Client'], ['specialist', 'Specialist'], ['senior', 'Senior specialist']].map(([v, l]) => `<button type="button" role="menuitemradio" aria-checked="${S.role === v}" data-act="role" data-v="${v}">${S.role === v ? ico('check') : '<span class="ico"></span>'}<span>${l}</span></button>`).join('')}</div>`;
+const settingsMenu = () => `<div class="menu menu--set" role="menu" data-for="settings" data-pos="right"><p class="menu__h">Prototype</p><p class="menu__s">View as</p>${[['biller', 'Biller'], ['client', 'Client'], ['specialist', 'Specialist'], ['sme', 'SME'], ['admin', 'Admin']].map(([v, l]) => `<button type="button" role="menuitemradio" aria-checked="${S.role === v}" data-act="role" data-v="${v}">${S.role === v ? ico('check') : '<span class="ico"></span>'}<span>${l}</span></button>`).join('')}</div>`;
 function renderSidebar() {
   const item = (icon, label, o = {}) => `<button type="button" class="nav-item" ${o.current ? 'aria-current="page"' : ''} data-act="${o.act || 'stub'}" data-tip="${esc(label)}" data-tip-side="right" aria-label="${esc(label)}">${ico(icon, o.current ? 'ico--fill' : '')}<span>${esc(label)}</span></button>`;
   $('#sidebar').innerHTML = `<div class="sb-top"><div class="sb-brand"><div class="wm-product">EMS<b>ight</b></div><div class="wm-emsmc">EMS<i>|</i>MC</div></div><div class="sb-icon" aria-hidden="true"></div>
@@ -2415,12 +2743,13 @@ function renderHeader() {
   }
   if (S.edit) note = `<div class="ph-wrap ph-wrap--note"><div class="msg brand" role="status">${ico('edit')}<span>${isSenior() ? `Editing ${esc(client().name)}. Changes aren\u2019t published yet.` : isSpec() ? `Editing ${esc(client().name)}. A senior reviews your changes before they publish.` : 'Reviewing your spec. EMS|MC checks your changes before they apply.'}</span></div></div>`;
   if (S.edit && S.role === 'client') steps = stepperHtml();
-  const un = unreadCount(), bell = S.role === 'biller' ? '' : `<button type="button" class="btn btn--flat s-primary fab bell" data-act="notes-open" data-tip="Notifications" data-tip-side="end" aria-label="Notifications, ${un} unread">${ico('notifications', 'ico--md')}${un ? `<span class="badge bell__b">${un}</span>` : ''}</button>`;
-  $('#header').innerHTML = `<div class="navbar"><div class="crumbs" aria-label="Breadcrumb">${crumbs()}</div><div class="navbar__r">${bell}<button type="button" class="profile" data-act="stub" aria-label="${ME.name}, ${ROLE_LABEL[S.role]}"><span class="mono">${ME.ini}</span><span class="name">${ME.name}</span></button></div></div>${ph}${note}${steps}`;
+  const un = unreadCount(), bell = !['client', 'specialist'].includes(S.role) ? '' : `<button type="button" class="btn btn--flat s-primary fab bell" data-act="notes-open" data-tip="Notifications" data-tip-side="end" aria-label="Notifications, ${un} unread">${ico('notifications', 'ico--md')}${un ? `<span class="badge bell__b">${un}</span>` : ''}</button>`;
+  $('#header').innerHTML = `<div class="navbar">${S.view === 'spec' ? `<button type="button" class="btn btn--flat s-primary fab navbar__sec" data-act="spec-toggle" aria-label="Sections" aria-expanded="${S.specOpen}">${ico('format_list_bulleted', 'ico--md')}</button>` : ''}<div class="crumbs" aria-label="Breadcrumb">${crumbs()}</div><div class="navbar__r">${bell}<button type="button" class="profile" data-act="stub" aria-label="${ME.name}, ${ROLE_LABEL[S.role]}"><span class="mono">${ME.ini}</span><span class="name">${ME.name}</span></button></div></div>${ph}${note}${steps}`;
   layoutHeader();
 }
+function setHeaderVar() { document.documentElement.style.setProperty('--header-h', hdrBottom() - $('#wrapper').getBoundingClientRect().top + 'px'); }
 function layoutHeader() {
-  const row = $('.ph__row'); if (!row) return; row.classList.remove('ph--stack');
+  setHeaderVar(); const row = $('.ph__row'); if (!row) return; row.classList.remove('ph--stack');
   const t = $('.ph__title', row), k = $('.ph__kvs', row), e = $('.ph__end', row); k.classList.add('measure');
   const need = t.scrollWidth + k.scrollWidth + e.offsetWidth + 2 * 24, have = row.clientWidth - 32; k.classList.remove('measure');
   row.classList.toggle('ph--stack', need > have);
@@ -2449,17 +2778,18 @@ function renderReviewTab() {
   return `<h1 class="t-heading page-title">Client specs</h1>${landTabs()}<div class="fr"><div class="fr__head"><h2 class="t-sub">For review</h2><div class="card__tools">${sen && A.length > 1 ? btn('Approve all ' + A.length, { type:'raised', state:'success', icon:'check', act:'review-all', data:{ scope:'all' }, id:'btn-queue' }) : ''}</div></div>${body}</div>`;
 }
 function landTabs() {
-  if (!isSpec()) return '';
-  const l = reviewItems('all'), n = l.filter(e => ['decide', 'suggest'].includes(modeOf(e.c, e.it))).length;
-  return `<div class="ctabs" role="tablist">${[['clients', 'Clients'], ['review', 'For review'], ['blocks', 'Building blocks']].map(([v, t], i) => `${i ? '<span class="ctabs__d"></span>' : ''}<button type="button" class="ctab" role="tab" aria-selected="${S.landTab === v}" data-act="land-tab" data-v="${v}">${t}${v === 'review' && n ? `<span class="badge ctab__n" aria-label="${n} to do">${n}</span>` : ''}</button>`).join('')}</div>`;
+  const tabs = [['clients', 'Clients']]; if (isSpec()) tabs.push(['review', 'For review']); if (isSpec() || canLibrary()) tabs.push(['blocks', 'Building blocks']);
+  if (tabs.length < 2) return '';
+  const n = isSpec() ? reviewItems('all').filter(e => ['decide', 'suggest'].includes(modeOf(e.c, e.it))).length : 0;
+  return `<div class="ctabs" role="tablist">${tabs.map(([v, t], i) => `${i ? '<span class="ctabs__d"></span>' : ''}<button type="button" class="ctab" role="tab" aria-selected="${S.landTab === v}" data-act="land-tab" data-v="${v}">${t}${v === 'review' && n ? `<span class="badge ctab__n" aria-label="${n} to do">${n}</span>` : ''}</button>`).join('')}</div>`;
 }
 function renderList() {
   const ed = isSpec();
   if (ed && S.landTab === 'review') return renderReviewTab();
   const xs = `<div class="xsearch" id="xs" data-open="${S.searchOpen}"><button type="button" class="btn btn--raised s-neutral fab xs__btn" data-act="list-search" data-tip="${S.listQuery ? 'Searching for ' + esc(S.listQuery) : 'Search clients'}" aria-label="Search clients">${ico('search', 'ico--md')}${S.listQuery ? '<span class="dot-badge"></span>' : ''}</button><div class="xs__field">${inputField({ id:'lq', label:'Search clients', value:S.listQuery, bind:'data-bind-lq' })}</div></div>`;
-  if (ed && S.landTab === 'blocks') {
+  if ((ed || canLibrary()) && S.landTab === 'blocks') {
     const body = `<div class="twrap"><table><thead><tr><th>Building block</th><th>Category</th><th>Dependencies</th><th class="num">Used in</th><th class="num">Version</th><th>Updated</th></tr></thead><tbody>${allBlocks().map(b => `<tr class="row-open" tabindex="0" data-act="tpl-open" data-tpl="${b.tpl}" aria-label="Open building block ${esc(b.title)}"><td>${esc(b.title)}</td><td>${esc(b.cat || 'Your blocks')}</td><td>${(REQUIRES[b.tpl] || []).map(r => esc((blockDef(r) || {}).title || r)).join(', ') || '<span class="muted">None</span>'}</td><td class="num">${usedIn(b.tpl)}</td><td class="num">${TPL_VER[b.tpl] || 1}</td><td>${esc(TPL_UPD[b.tpl] || 'Original')}</td></tr>`).join('')}</tbody></table></div>`;
-    return `<h1 class="t-heading page-title">Client specs</h1>${landTabs()}${cardBox('blocks', 'Building blocks', '', isSenior() ? btn('Create building block', { type:'raised', state:'neutral', fab:true, icon:'add', act:'blk-new-standalone' }) : '', body)}`;
+    return `<h1 class="t-heading page-title">Client specs</h1>${landTabs()}${cardBox('blocks', 'Building blocks', '', canLibrary() ? btn('Create building block', { type:'raised', state:'neutral', fab:true, icon:'add', act:'blk-new-standalone' }) : '', body)}`;
   }
   return `<h1 class="t-heading page-title">Client specs</h1>${landTabs()}${cardBox('clients', 'Clients', '', `${xs}${ed ? btn('Add client spec', { type:'raised', state:'neutral', fab:true, icon:'add', act:'client-add-open', id:'btn-add-client' }) : ''}`, clientsBody())}`;
 }
@@ -2535,7 +2865,7 @@ function addBlocksHtml() {
 }
 const availCount = () => { const used = new Set(secs().map(s => s.tpl)); return allBlocks().filter(b => !used.has(b.tpl)).length; };
 function renderSpecbar() {
-  const el = $('#specbar'), show = S.view === 'spec';
+  const el = $('#specbar'), show = S.view === 'spec'; if (!show) S.specOpen = false; document.documentElement.dataset.specopen = S.specOpen ? 'on' : 'off';
   el.style.display = show ? '' : 'none'; document.documentElement.dataset.spec = show ? 'on' : 'off';
   if (!show) { el.innerHTML = ''; return; }
   const ed = editSpec(), q = S.query.trim(), n = secs().length, rep = isSpec() ? countReplace(secs()) : 0, tab = ed ? S.leftTab : 'page';
@@ -2562,7 +2892,7 @@ function detailHtml(type, ref) {
 }
 function chipPop(id, label, who, ref, type, rid) {
   const open = S.menu === 'cp-' + id, sc = type === 'field' ? ref.s : ref.s, title = type === 'field' ? `${ref.f.label} in ${ref.s.title}` : ref.s.title, by = type === 'field' ? ref.f.pending : ref.s.pending;
-  return `<div class="relwrap prop"><button type="button" class="chip warn chip--btn" data-act="menu" data-id="cp-${id}" aria-expanded="${open}">${esc(label)}${ico('expand_more')}</button>${open ? `<div class="pop" data-for="cp-${id}" role="dialog" aria-label="Proposed change"><div><p class="t-bold">${esc(title)}</p><p class="t-small muted">Proposed by ${esc(by.by)}, ${esc(by.at)}</p></div>${detailHtml(type, ref)}${isSenior() ? `<div class="pop__act">${btn('Reject', { type:'raised', state:'danger', icon:'close', act:'review-reject', data:{ id:rid, type, cid:S.cid } })}${btn('Approve', { type:'filled', state:'success', icon:'check', act:'review-accept', data:{ id:rid, type, cid:S.cid } })}</div>` : `<p class="muted t-small">A senior specialist approves this change.</p>`}</div>` : ''}</div>`;
+  return `<div class="relwrap prop"><button type="button" class="chip warn chip--btn" data-act="menu" data-id="cp-${id}" aria-expanded="${open}">${esc(label)}${ico('expand_more')}</button>${open ? `<div class="pop" data-for="cp-${id}" role="dialog" aria-label="Proposed change"><div><p class="t-bold">${esc(title)}</p><p class="t-small muted">Proposed by ${esc(by.by)}, ${esc(by.at)}</p></div>${detailHtml(type, ref)}${isSenior() ? `<div class="pop__act">${btn('Reject', { type:'raised', state:'danger', icon:'close', act:'review-reject', data:{ id:rid, type, cid:S.cid } })}${btn('Approve', { type:'filled', state:'success', icon:'check', act:'review-accept', data:{ id:rid, type, cid:S.cid } })}</div>` : `<p class="muted t-small">A specialist approves this change.</p>`}</div>` : ''}</div>`;
 }
 function fieldRead(f) {
   let val = f.value, extra = '';
@@ -2625,6 +2955,59 @@ function addRow(s) {
     : s.kind === 'group' ? btn('Add policy', { type:'raised', icon:'add', act:'pol-add', data:{ sec:s.id } }) : '';
   return `<div class="addrow">${primary}${ic('text', 'text_fields', 'Add text')}${ic('detail', 'format_list_bulleted', 'Add detail')}${ic('image', 'image', 'Add image')}</div>`;
 }
+
+/* ---------- policy answers: chips, read view, editor ---------- */
+function smartChips(p) {
+  const t = smartT(p), o = optOf(t, p.smart.optionId);
+  return `<div class="chips smart-chips">${o.unstructured ? chip('', 'Custom wording') : o.incomplete ? chip('warn', 'Not decided yet') : chip('info', 'Answer: ' + o.short)}</div>`;
+}
+function smartView(p) {
+  const t = smartT(p), sel = p.smart, o = optOf(t, sel.optionId);
+  if (S.role === 'client') return `<div class="pol-body">${htmlOf(sel.renderedText)}</div>`;
+  if (o.incomplete) return `<div class="pol-body smart__ph" role="note">${esc(sel.renderedText)}</div>`;
+  return `<div class="pol-body">${htmlOf(sel.renderedText)}</div>`;
+}
+function smartParamField(p, t, d) {
+  const sel = p.smart, v = sel.params[d.id], issue = selIssues(t, sel).find(i => i.id === d.id), pid = p.id;
+  if (d.type === 'multiselect') {
+    return `<fieldset class="smart__param ${issue ? 'is-error' : ''}" data-param="${d.id}"><legend class="t-bold">${esc(d.label)}${d.required ? '<span aria-hidden="true">*</span><span class="sr-only"> (required)</span>' : ''}</legend>
+      <div class="smart__checks">${d.choices.map(c => checkbox(`sp-${pid}-${d.id}-${c.id}`, c.label, '', (v || []).includes(c.id), `data-sp-multi="${pid}|${d.id}|${c.id}"`)).join('')}</div>
+      <span class="field__hint smart__hint ${issue ? 'is-error' : ''}">${esc(issue ? issue.msg : d.hint || '')}</span></fieldset>`;
+  }
+  if (d.type === 'integer') {
+    const bind = `data-bind-sp="${pid}|${d.id}" inputmode="numeric" step="1" ${d.min !== undefined ? `min="${d.min}"` : ''} ${d.max !== undefined ? `max="${d.max}"` : ''}`;
+    return `<div data-param="${d.id}" class="smart__field">${inputField({ id:`sp-${pid}-${d.id}`, label:d.label + (d.unit ? ` (${d.unit})` : d.prefix ? ` (${d.prefix})` : ''), value:v ?? '', type:'number', bind, req:d.required, err:!!issue, hint:issue ? issue.msg : d.hint || '' })}</div>`;
+  }
+  return `<div data-param="${d.id}" class="smart__field">${inputField({ id:`sp-${pid}-${d.id}`, label:d.label, value:v ?? '', bind:`data-bind-sp="${pid}|${d.id}"`, req:d.required, err:!!issue, hint:issue ? issue.msg : d.hint || '' })}</div>`;
+}
+function smartEditor(p) {
+  const t = smartT(p), sel = p.smart, o = optOf(t, sel.optionId), pid = p.id;
+  const opts = t.options.map(x => `<label class="rb"><input type="radio" id="so-${pid}-${x.id}" name="so-${pid}" value="${x.id}" data-sp-opt="${pid}" ${x.id === sel.optionId ? 'checked' : ''}><span class="rb__dot" aria-hidden="true"></span><span class="cb__text"><span class="t-bold">${esc(x.label)}${x.unstructured ? ' (unstructured)' : ''}</span>${x.description ? `<span class="muted t-small">${esc(x.description)}</span>` : ''}</span></label>`).join('');
+  let main;
+  if (o.unstructured) main = `${rte({ id:'sc-' + pid, label:'Custom wording', html:/^\s*</.test(sel.customText || '') ? sel.customText : mdToHtml(sel.customText || ''), bind:'scustom|' + pid, ph:'Write the wording for this client' })}`;
+  else if (o.incomplete) main = `<div class="smart__ph" role="note">${esc(placeholderText(t))}</div>`;
+  else main = `<div class="smart__cols"><div class="smart__params"><p class="t-bold">Details</p>${(o.params || []).map(d => smartParamField(p, t, d)).join('') || '<p class="muted">This answer has no details to fill in.</p>'}</div>
+    <div class="smart__preview"><p class="t-bold" id="pv-${pid}">Wording preview</p><div class="pol-body smart__wording" data-smart-preview aria-labelledby="pv-${pid}">${htmlOf(sel.renderedText)}</div></div></div>`;
+  return `<div class="smart" id="sm-${pid}"><fieldset class="smart__q"><legend class="t-bold">${esc(t.question)}</legend><div class="smart__opts" role="radiogroup" aria-label="${esc(t.question)}">${opts}</div></fieldset>${main}
+    ${inputField({ id:'sn-' + pid, label:'Note (not part of the wording)', value:sel.note || '', bind:`data-bind-sn="${pid}"` })}</div>`;
+}
+
+function setSmart(p, mutate) { const t = smartT(p), sel = p.smart; mutate(sel); sel.stamp = 'human-corrected'; sel.renderedText = renderSel(t, sel); p.body = sel.renderedText; p.copied = false; }
+function refreshSmart(p) {
+  const t = smartT(p), box = document.getElementById('sm-' + p.id); if (!box) return;
+  const prev = box.querySelector('[data-smart-preview]'); if (prev) prev.innerHTML = htmlOf(p.smart.renderedText);
+  const issues = selIssues(t, p.smart);
+  (optOf(t, p.smart.optionId).params || []).forEach(d => { const bad = issues.find(i => i.id === d.id), f = box.querySelector(`[data-param="${d.id}"]`); if (!f) return;
+    f.classList.toggle('is-error', !!bad); const fld = f.querySelector('.field'); if (fld) fld.classList.toggle('is-error', !!bad);
+    const h = f.querySelector('.field__hint'); if (h) { h.textContent = bad ? bad.msg : d.hint || ''; h.classList.toggle('is-error', !!bad); } });
+  renderDock();
+}
+function switchSmart(pid, to) {
+  const r = findPolicy(pid); if (!r || !S.edit) return; const t = smartT(r.p), { sel } = switchSel(t, r.p.smart, to);
+  r.p.smart = sel; r.p.body = sel.renderedText; r.p.copied = false; commit(); renderPage(); renderDock();
+  setTimeout(() => { const i = document.getElementById(`so-${pid}-${to}`); i && i.focus({ preventScroll:true }); }, 30);
+}
+
 function renderPolicy(p, s, idx) {
   const ed = editSpec();
   const tools = (!S.edit && isSpec() ? btn('Edit ' + p.title, { fab:true, icon:'edit', act:'edit-start', data:{ focus:p.id }, side:'end' }) : '') +
@@ -2633,7 +3016,9 @@ function renderPolicy(p, s, idx) {
       { label:'Remove policy', icon:'delete', act:'rm-pol', data:{ id:p.id }, danger:true }])}</span>` : '');
   const cp = p.copied && isSpec() ? chip('info', 'Copied, not confirmed') : '';
   const head = ed ? `<div class="frow__main">${inputField({ id:'pt-' + p.id, label:'Policy name', value:p.title, bind:`data-bind-ptitle="${p.id}"` })}${inputField({ id:'pd-' + p.id, label:'Short description', value:p.desc, bind:`data-bind-pdesc="${p.id}"` })}${cp ? `<div>${cp}</div>` : ''}</div>` : `<div><h3 class="t-bold">${esc(p.title)}</h3>${p.desc ? `<p class="muted">${esc(p.desc)}</p>` : ''}${cp ? `<div style="margin-top:var(--ems-gap-xs)">${cp}</div>` : ''}</div>`;
-  return `<article class="card card--nested" id="${p.id}" data-pol="${p.id}"><div class="nest__head">${head}<div class="card__tools">${tools}</div></div>${ed ? rte({ id:'pb-' + p.id, label:'Policy text', html:p.body, bind:'body|' + p.id, ph:'Write the policy' }) : `<div class="pol-body">${htmlOf(p.body)}</div>`}</article>`;
+  const smart = smartT(p), chipsRow = smart && S.role !== 'client' ? smartChips(p) : '';
+  const body = smart ? (ed ? smartEditor(p) : smartView(p)) : ed ? rte({ id:'pb-' + p.id, label:'Policy text', html:p.body, bind:'body|' + p.id, ph:'Write the policy' }) : `<div class="pol-body">${htmlOf(p.body)}</div>`;
+  return `<article class="card card--nested" id="${p.id}" data-pol="${p.id}"><div class="nest__head">${head}<div class="card__tools">${tools}</div></div>${chipsRow}${body}</article>`;
 }
 const clientSteps = () => S.edit.draft.filter(clientAccessible);
 const changedIds = c => { if (!c.proposal || c.proposal.audience !== 'client') return new Set(); const A = new Map(c.sections.map(x => [x.id, x])); return new Set(c.proposal.sections.filter(sc => { const o = A.get(sc.id); return o && sectionChanges(o, sc); }).map(x => x.id)); };
@@ -2696,7 +3081,7 @@ function renderModal() {
     ${inputField({ id:'m-desc', label:'Short description', value:m.desc || '', bind:'data-bind-m="desc"' })}
     ${selectField('m-kind', 'Block type', [['fields', 'Details: labels with values'], ['text', 'Text: one formatted note'], ['table', 'Table: rows and columns'], ['group', 'Policies: titled policies']], m.kind || 'fields', 'data-bind-m="kind"')}
     ${m.kind === 'table' ? inputField({ id:'m-cols', label:'Column names', value:m.cols || '', hint:'Separate names with commas, like Name, Phone, Notes', bind:'data-bind-m="cols"' }) : ''}
-    ${m.standalone ? '' : checkbox('m-save', 'Save as a building block', 'Other specs can add it from Add blocks, and it appears under Building blocks where you can edit it.', m.save !== false, 'data-m-chk="save"')}`, main:btn('Create block', { type:'filled', icon:'check', act:'blk-create', id:'m-main' }) });
+    ${m.standalone || !canLibrary() ? '' : checkbox('m-save', 'Save as a building block', 'Other specs can add it from Add blocks, and it appears under Building blocks where you can edit it.', m.save !== false, 'data-m-chk="save"')}`, main:btn('Create block', { type:'filled', icon:'check', act:'blk-create', id:'m-main' }) });
   if (m.type === 'send') return modalShell({ title:'Send for review', icon:'send', body:`${inputField({ id:'m-msg', label:'Message (optional)', value:m.msg || '', long:'sm', bind:'data-bind-m="msg"' })}`, main:btn('Send', { type:'filled', icon:'send', act:'send-create', id:'m-main' }) });
   if (m.type === 'publish' || m.type === 'propose') {
     const lines = diffSummary(c.sections, S.edit ? S.edit.draft : c.sections), pub = m.type === 'publish';
@@ -2707,11 +3092,11 @@ function renderModal() {
   if (m.type === 'layout') {
     const sec = secs().find(x => x.id === m.id), opt = (v, icon, t, d, dis) => `<button type="button" class="optcard" data-act="lay-opt" data-v="${v}" aria-pressed="${m.opt === v}" ${dis ? 'disabled' : ''}>${ico(icon, 'ico--md')}<span class="t-bold">${t}</span><span class="muted">${d}</span></button>`;
     return modalShell({ wide:true, title:'Update block layout', icon:'library_add', body:`<p class="muted">${esc(sec.title)} has elements the library version doesn\u2019t. Choose what happens. Existing specs are never changed without a review.</p><div class="optcards">
-      ${opt('lib', 'library_add', 'Update the library block', isSenior() ? 'New specs start with these elements. Other specs see a notice to review the change.' : 'Only a senior specialist can change the library.', !isSenior())}${opt('new', 'content_copy', 'Save as a new block', 'Keeps the library block as it is. This version becomes its own block.')}${opt('one', 'edit', 'Keep as a one-off', 'Only this spec changes. It stays marked as an edited instance.')}</div>`, main:btn('Apply', { type:'filled', icon:'check', act:'lay-apply', id:'m-main' }) });
+      ${opt('lib', 'library_add', 'Update the library block', isSenior() ? 'New specs start with these elements. Other specs see a notice to review the change.' : 'Only an admin can change building blocks.', !isSenior())}${opt('new', 'content_copy', 'Save as a new block', 'Keeps the library block as it is. This version becomes its own block.')}${opt('one', 'edit', 'Keep as a one-off', 'Only this spec changes. It stays marked as an edited instance.')}</div>`, main:btn('Apply', { type:'filled', icon:'check', act:'lay-apply', id:'m-main' }) });
   }
   if (m.type === 'libdiff') {
     const sec = c.sections.find(x => x.id === m.id), lines = structDiff(sec.tpl, sec.libVer || 1).map(diffText);
-    return modalShell({ title:`Update ${sec.title}?`, icon:'library_add', body:`<p>The building block changed:</p>${lines.length ? `<ul class="bl">${lines.map(l => `<li>${esc(l)}</li>`).join('')}</ul>` : '<p class="muted">Only default text changed. Your text stays.</p>'}${isSenior() ? '' : '<p class="muted">A senior specialist updates blocks.</p>'}`,
+    return modalShell({ title:`Update ${sec.title}?`, icon:'library_add', body:`<p>The building block changed:</p>${lines.length ? `<ul class="bl">${lines.map(l => `<li>${esc(l)}</li>`).join('')}</ul>` : '<p class="muted">Only default text changed. Your text stays.</p>'}${isSenior() ? '' : '<p class="muted">A specialist updates blocks.</p>'}`,
       main:`${btn('Keep my version', { state:'warn', act:'lib-keep', data:{ id:sec.id }, disabled:!isSenior() })}${btn('Update block', { type:'filled', icon:'check', act:'lib-accept', data:{ id:sec.id }, id:'m-main', disabled:!isSenior() })}` });
   }
 }
@@ -2737,7 +3122,7 @@ function renderDock() {
     if (last) parts.push(btn('Approve changes', { type:'filled', state:'success', icon:'check', act:'client-finish', id:'btn-save' }));
   } else if (S.edit) {
     parts.push(btn('Cancel', { state:'warn', icon:'close', act:'edit-discard' }), btn('Undo', { type:'raised', fab:true, icon:'undo', act:'undo', disabled:S.edit.idx === 0 }), btn('Redo', { type:'raised', fab:true, icon:'redo', act:'redo', disabled:S.edit.idx >= S.edit.hist.length - 1 }),
-      btn('Save as draft', { type:'raised', icon:'save', act:'save-draft' }), isSenior() ? btn('Publish changes', { type:'filled', icon:'publish', act:'publish-open', id:'btn-save' }) : btn('Propose changes', { type:'filled', icon:'send', act:'propose-open', id:'btn-save' }));
+      btn('Save as draft', { type:'raised', icon:'save', act:'save-draft' }), isSenior() ? (smartBlockers(S.edit.draft).length ? `<span class="tipwrap" data-tip="Fill in the required answers first">${btn('Publish changes', { type:'filled', icon:'publish', act:'publish-open', id:'btn-save', disabled:true })}</span>` : btn('Publish changes', { type:'filled', icon:'publish', act:'publish-open', id:'btn-save' })) : btn('Propose changes', { type:'filled', icon:'send', act:'propose-open', id:'btn-save' }));
   }
   $('#dock').innerHTML = parts.length ? `<div>${parts.join('')}</div>` : '';
   renderSnack();
@@ -2755,6 +3140,15 @@ function withFocus(fn) {
   const a = document.activeElement, id = a && a.id, s = a && a.selectionStart, e = a && a.selectionEnd; fn();
   if (id) { const n = document.getElementById(id); if (n) { n.focus({ preventScroll:true }); try { if (s != null) n.setSelectionRange(s, e); } catch (_) {} } }
 }
+/* the bottom edge of what stays pinned at the top: the whole header on a computer, just the top bar (and review steps) on a phone */
+function hdrBottom() {
+  const h = $('.ems-app-header'), r = h.getBoundingClientRect(); if (r.height > 0) return r.bottom;
+  return Math.max(...$$('.navbar,.ph-wrap--steps', h).map(e => e.getBoundingClientRect().bottom), 0);
+}
+function labelCells(root = document) {
+  $$('.twrap table', root).forEach(tb => { const hs = [...tb.querySelectorAll('thead th')].map(h => { const i = h.querySelector('input'); return (i ? i.value : h.textContent).trim(); });
+    tb.querySelectorAll('tbody tr').forEach(tr => [...tr.children].forEach((td, i) => { td.dataset.label = hs[i] || ''; })); });
+}
 function renderPage() {
   withFocus(() => {
     const sb = $('#specbody'), top = sb ? sb.scrollTop : 0;
@@ -2763,7 +3157,7 @@ function renderPage() {
     if (S.view === 'spec' && S.query.trim().length >= 2) highlightDom($('#content'), termsOf(S.query));
   });
   const fl = $('#floaters'); if (fl) fl.innerHTML = '';
-  placeFloaters(); updateSpy();
+  labelCells(); placeFloaters(); updateSpy();
 }
 function placeFloaters() {
   const host = $('#floaters'); if (!host) return;
@@ -2771,7 +3165,7 @@ function placeFloaters() {
   $$('#floaters .menu,#floaters .pop').forEach(el => {
     const t = $$('[data-act="menu"]').find(b => b.dataset.id === el.dataset.for); if (!t) { el.remove(); return; }
     const r = t.getBoundingClientRect(), w = el.offsetWidth, h = el.offsetHeight, vw = innerWidth, vh = innerHeight;
-    let left = el.classList.contains('menu') ? r.right - w : r.left, top = r.bottom + 4; if (el.dataset.pos === 'right') { left = r.right + 8; top = r.bottom - h; } left = Math.max(8, Math.min(left, vw - w - 8)); if (top + h > vh - 8) top = Math.max(8, r.top - h - 4); if (top < 8) top = 8;
+    let left = el.classList.contains('menu') ? r.right - w : r.left, top = r.bottom + 4; if (el.dataset.pos === 'right') { if (innerWidth <= 820) { left = r.left; top = r.top - h - 8; } else { left = r.right + 8; top = r.bottom - h; } } left = Math.max(8, Math.min(left, vw - w - 8)); if (top + h > vh - 8) top = Math.max(8, r.top - h - 4); if (top < 8) top = 8;
     el.style.left = Math.round(left) + 'px'; el.style.top = Math.round(top) + 'px';
   });
 }
@@ -2811,11 +3205,11 @@ function reviewCard(e, opts) {
   return `<article class="card card--nested rc"><div class="rc__title"><span class="rc__tl">${n ? `<span class="rc__n">${n}</span>` : ''}<span class="t-bold">${esc(title)}</span></span>${ctx ? `<span class="t-small muted">${ctx}</span>` : ''}${rec || wait ? `<span class="chips-inline">${rec}${wait}</span>` : ''}</div><div class="rc__cmp">${detail}</div><span class="t-small rc__by">Proposed by ${esc(by.by)} on ${esc(by.at)}</span><div class="rc__acts">${acts}</div></article>`;
 }
 function tplDrawer(d) {
-  const b = blockDef(d.tpl), can = isSenior(), dr = d.draft, st = dr.struct, n = usedIn(d.tpl), sub = `Version ${TPL_VER[d.tpl] || 1}. Used in ${n} spec${n === 1 ? '' : 's'}`;
+  const b = blockDef(d.tpl), can = canLibrary(), dr = d.draft, st = dr.struct, n = usedIn(d.tpl), sub = `Version ${TPL_VER[d.tpl] || 1}. Used in ${n} spec${n === 1 ? '' : 's'}`;
   const rm = (act, id) => btn('Remove', { state:'danger', fab:true, icon:'close', act, data:{ id } });
   const title = x => (blockDef(x) || {}).title || x;
   if (!can) { const list = b.kind === 'fields' ? st.fields.map(f => f.label) : b.kind === 'table' ? st.cols.map(x => x.l) : b.kind === 'group' ? st.children.map(p => p.title) : [];
-    return { title:b.title, sub, body:`<p class="muted">${esc(b.desc)}</p><div class="kv"><span class="kv__k">Category</span><span class="kv__v">${esc(b.cat || 'Your blocks')}</span></div><div class="kv"><span class="kv__k">Dependencies</span><span class="kv__v">${(REQUIRES[d.tpl] || []).map(title).map(esc).join(', ') || 'None'}</span></div>${list.length ? `<div class="kv"><span class="kv__k">${b.kind === 'fields' ? 'Fields' : b.kind === 'table' ? 'Columns' : 'Policies'}</span><span class="kv__v">${list.map(esc).join(', ')}</span></div>` : ''}<p class="muted t-small">Only a senior specialist edits building blocks.</p>` }; }
+    return { title:b.title, sub, body:`<p class="muted">${esc(b.desc)}</p><div class="kv"><span class="kv__k">Category</span><span class="kv__v">${esc(b.cat || 'Your blocks')}</span></div><div class="kv"><span class="kv__k">Dependencies</span><span class="kv__v">${(REQUIRES[d.tpl] || []).map(title).map(esc).join(', ') || 'None'}</span></div>${list.length ? `<div class="kv"><span class="kv__k">${b.kind === 'fields' ? 'Fields' : b.kind === 'table' ? 'Columns' : 'Policies'}</span><span class="kv__v">${list.map(esc).join(', ')}</span></div>` : ''}<p class="muted t-small">Only an admin edits building blocks.</p>` }; }
   const cands = allBlocks().filter(x => x.tpl !== d.tpl && !dr.req.includes(x.tpl) && !reaches(x.tpl, d.tpl));
   const deps = `<div class="tp-deps"><p class="t-bold">Dependencies</p><div class="chips-inline">${dr.req.map(r => `<span class="chip">${esc(title(r))}<button type="button" class="chip__x" data-act="tp-dep-del" data-id="${r}" aria-label="Remove dependency ${esc(title(r))}" data-tip="Remove">${ico('close')}</button></span>`).join('') || '<span class="muted">None</span>'}</div>${cands.length ? selectField('tp-dep', 'Add a dependency', [['', 'Choose a block'], ...cands.map(x => [x.tpl, x.title])], '', 'data-tp-dep') : ''}</div>`;
   let body = '';
@@ -2838,7 +3232,7 @@ function drawerBody(d) {
     return { title:'Notifications', sub:'', body:l.length ? l.map(n => `<button type="button" class="note ${n.read ? '' : 'unread'}" data-act="note-go" data-id="${n.id}">${ico(n.icon || 'info')}<div><span>${esc(n.text)}</span><span class="t-small muted">${esc(n.at)}${isSpec() ? '. ' + esc((CLIENTS.find(x => x.id === n.cid) || {}).name || '') : ''}</span></div>${ico('chevron_right', 'note__go')}</button>`).join('') : '<div class="empty"><p>No notifications.</p></div>' }; }
   if (d.type === 'tpl') return tplDrawer(d);
 }
-const drawerW = type => type === 'revs' ? Math.round((innerWidth - 70 - (S.view === 'spec' ? 288 : 0)) * 0.75) : type === 'tpl' ? 560 : 520;
+const drawerW = type => innerWidth <= 820 ? innerWidth : type === 'revs' ? Math.round((innerWidth - 70 - (S.view === 'spec' ? 288 : 0)) * 0.75) : type === 'tpl' ? 560 : 520;
 function renderDrawer() {
   const host = $('#drawer'), d = S.drawer; let el = host.querySelector('.sdrawer');
   document.documentElement.dataset.drawer = d ? 'on' : 'off'; document.documentElement.style.setProperty('--drawer-w', d ? drawerW(d.type) + 'px' : '0px');
@@ -2888,7 +3282,7 @@ function keepVisible(el, anchor) {
 function revealSoon(subs) { setTimeout(() => { const head = subs.previousElementSibling; keepVisible(subs, head); }, 230); }
 function updateSpy() {
   if (S.view !== 'spec') return;
-  const hb = $('.ems-app-header').getBoundingClientRect().bottom + 32;
+  const hb = hdrBottom() + 32;
   const navIds = new Set($$('#specbody .nav-item[data-nav]').map(n => n.dataset.nav)), blocks = $$('.content > [data-sec]');
   let cur = null;
   blocks.forEach(e => { if (navIds.has(e.dataset.sec) && e.getBoundingClientRect().top <= hb) cur = e.dataset.sec; });
@@ -2966,7 +3360,7 @@ function createBlock() {
   if (kind === 'text') struct = { body:'' };
   if (kind === 'table') { const cols = (m.cols || '').split(',').map(x => x.trim()).filter(Boolean); struct = { cols:(cols.length ? cols : ['Name', 'Notes']).slice(0, 8).map((l, i) => ({ k:'c' + i, l })), rows:[], addLabel:'Add row' }; }
   if (kind === 'group') struct = { children:[{ id:nid('p-x'), tpl:'custom', title:'New policy', desc:'', body:'', custom:true }] };
-  if (!m.standalone && m.save === false) { const sec = { id:nid('s-x'), tpl:'g-one' + nid('o'), title, kind, custom:true, extras:[] }; if (kind === 'fields') sec.fields = [F('New detail', '', { group:'Details', custom:true })]; if (kind === 'text') sec.body = ''; if (kind === 'table') Object.assign(sec, { cols:struct.cols, rows:[], addLabel:'Add row' }); if (kind === 'group') sec.children = struct.children; S.edit.draft.push(sec); commit(); S.modal = null; render(); requestAnimationFrame(() => goto(sec.id)); toast('Block added to this spec only'); return; }
+  if (!m.standalone && (m.save === false || !canLibrary())) { const sec = { id:nid('s-x'), tpl:'g-one' + nid('o'), title, kind, custom:true, extras:[] }; if (kind === 'fields') sec.fields = [F('New detail', '', { group:'Details', custom:true })]; if (kind === 'text') sec.body = ''; if (kind === 'table') Object.assign(sec, { cols:struct.cols, rows:[], addLabel:'Add row' }); if (kind === 'group') sec.children = struct.children; S.edit.draft.push(sec); commit(); S.modal = null; render(); requestAnimationFrame(() => goto(sec.id)); toast('Block added to this spec only'); return; }
   LIB_CUSTOM.push({ tpl, title, desc:m.desc || 'Custom block', cat:'Your blocks', kind, struct });
   if (m.standalone) { ensureStruct(tpl); S.modal = null; render(); openDrawer({ type:'tpl', tpl, draft:tplDraft(tpl) }); toast('Building block created. Set it up here.'); return; }
   S.modal = null; renderOverlay(); addBlock(tpl); toast('Block created and added');
@@ -2991,6 +3385,7 @@ function setRte(key, html) {
   if (t === 'stext') { const s = secs().find(x => x.id === a); if (s) { s.body = html; s.copied = false; } }
   if (t === 'tdef') { const st = S.drawer && S.drawer.draft.struct; if (st) { if (a === 'body') st.body = html; else { const q = st.children.find(y => y.tid === a); if (q) q.body = html; } } }
   if (t === 'ttext') { const x = S.drawer && S.drawer.draft.find(y => y.id === a); if (x) x.html = html; }
+  if (t === 'scustom') { const r = findPolicy(a); if (r && r.p.smart) setSmart(r.p, sel => { sel.customText = html; }); }
   if (t === 'xtext') { const s = secs().find(x => x.id === a), x = s && (s.extras || []).find(y => y.id === b); if (x) x.html = html; }
 }
 
@@ -3036,12 +3431,12 @@ function openLinkBar(rteEl) {
 }
 function restoreRange(area) { area.focus(); if (rteRange) { const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(rteRange); } }
 const ACTIONS = {
-  role(a) { const v = a.dataset.v; S.menu = null; if (v === S.role) { renderSidebar(); renderPage(); return; } S.edit = null; S.nc = null; S.modal = null; S.drawer = null; S.role = v; S.query = ''; S.menu = null;
+  role(a) { const v = a.dataset.v; S.menu = null; if (v === S.role) { renderSidebar(); renderPage(); return; } S.edit = null; S.nc = null; S.modal = null; S.drawer = null; S.landTab = 'clients'; S.role = v; S.query = ''; S.menu = null;
     if (v === 'client') { openClient(CLIENT_USER_CID); return; }
     if (S.view === 'new' || (S.view === 'spec' && !visibleClients().some(c => c.id === S.cid))) { S.view = 'list'; S.cid = null; S.appCollapsed = false; setHash('#/clients'); }
     render(); },
   _role_old() {},
-  role(a) { const v = a.dataset.v; S.menu = null; if (v === S.role) { renderSidebar(); renderPage(); return; } S.edit = null; S.nc = null; S.modal = null; S.drawer = null; S.role = v; S.query = ''; S.menu = null;
+  role(a) { const v = a.dataset.v; S.menu = null; if (v === S.role) { renderSidebar(); renderPage(); return; } S.edit = null; S.nc = null; S.modal = null; S.drawer = null; S.landTab = 'clients'; S.role = v; S.query = ''; S.menu = null;
     if (v === 'client') { openClient(CLIENT_USER_CID); return; }
     if (S.view === 'new' || (S.view === 'spec' && !visibleClients().some(c => c.id === S.cid))) { S.view = 'list'; S.cid = null; S.appCollapsed = false; setHash('#/clients'); }
     render(); },
@@ -3182,6 +3577,8 @@ Object.assign(ACTIONS, {
 
 
 Object.assign(ACTIONS, {
+  'spec-toggle'() { S.specOpen = !S.specOpen; document.documentElement.dataset.specopen = S.specOpen ? 'on' : 'off'; const b = $('.navbar__sec'); if (b) b.setAttribute('aria-expanded', String(S.specOpen)); },
+  'spec-close'() { S.specOpen = false; document.documentElement.dataset.specopen = 'off'; const b = $('.navbar__sec'); if (b) b.setAttribute('aria-expanded', 'false'); },
   'drawer-close'() { S.drawer = null; renderDrawer(); },
   'revs-open'() { openDrawer({ type:'revs' }); },
   'review-open'() { goto('review-card'); },
@@ -3218,7 +3615,7 @@ Object.assign(ACTIONS, {
   }
 });
 function refreshClients() {
-  const b = $('#clients-body'); if (b) b.innerHTML = clientsBody();
+  const b = $('#clients-body'); if (b) { b.innerHTML = clientsBody(); labelCells(b); }
   const btnEl = $('#xs .xs__btn'); if (btnEl) { const had = btnEl.querySelector('.dot-badge'); if (S.listQuery && !had) btnEl.insertAdjacentHTML('beforeend', '<span class="dot-badge"></span>'); if (!S.listQuery && had) had.remove(); btnEl.dataset.tip = S.listQuery ? 'Searching for ' + S.listQuery : 'Search clients'; }
 }
 
@@ -3264,7 +3661,7 @@ Object.assign(ACTIONS, {
   'client-finish'() { const c = client(), n = applyClientChanges(); c.confirmed = TODAY; c.clientDraft = null; notify(c.id, 'editors', `${ACTOR.client} reviewed and confirmed the spec for ${c.name}.`, 'check_circle', { cid:c.id }); S.edit = null; render(); toast(n ? `Approved. ${n} change${n > 1 ? 's' : ''} sent to EMS|MC for review.` : 'Your changes have been approved. Thank you.'); },
   'send-create'() { const m = S.modal, c = client(); c.review = { at:TODAY, msg:m.msg }; notify(c.id, 'client', m.msg && m.msg.trim() ? `EMS|MC asked you to review your spec: ${m.msg.trim()}` : 'EMS|MC asked you to review your spec.', 'rate_review', { cid:c.id, open:'start' }); S.modal = null; render(); toast('Sent to the client'); }
 });
-const keepScroll = fn => { const w = $('#wrapper'), hb = $('.ems-app-header').getBoundingClientRect().bottom, el = $$('.content > [data-sec]').find(e => e.getBoundingClientRect().bottom > hb + 4), id = el && el.id, top = el ? el.getBoundingClientRect().top : 0, sc = w.scrollTop; fn(); const adjust = () => { const n = id && document.getElementById(id); if (n) { const d = n.getBoundingClientRect().top - top; if (Math.abs(d) > 1) w.scrollTo({ top:w.scrollTop + d, behavior:'instant' }); } else w.scrollTo({ top:sc, behavior:'instant' }); }; adjust(); requestAnimationFrame(() => { adjust(); requestAnimationFrame(adjust); }); setTimeout(adjust, 160); };
+const keepScroll = fn => { const w = $('#wrapper'), hb = hdrBottom(), el = $$('.content > [data-sec]').find(e => e.getBoundingClientRect().bottom > hb + 4), id = el && el.id, top = el ? el.getBoundingClientRect().top : 0, sc = w.scrollTop; fn(); const adjust = () => { const n = id && document.getElementById(id); if (n) { const d = n.getBoundingClientRect().top - top; if (Math.abs(d) > 1) w.scrollTo({ top:w.scrollTop + d, behavior:'instant' }); } else w.scrollTo({ top:sc, behavior:'instant' }); }; adjust(); requestAnimationFrame(() => { adjust(); requestAnimationFrame(adjust); }); setTimeout(adjust, 160); };
 ['save-draft', 'publish-do', 'propose-do', 'client-finish', 'discard-yes', 'edit-save'].forEach(k => { const f = ACTIONS[k]; if (f) ACTIONS[k] = (a, e) => keepScroll(() => f(a, e)); });
 
 /* ---------- events ---------- */
@@ -3276,12 +3673,16 @@ document.addEventListener('click', e => {
   const a = e.target.closest('[data-act]'); if (!a || a.disabled) return;
   if (a.closest('.tile') && e.target.closest('.tile') !== a) return;
   const fn = ACTIONS[a.dataset.act]; if (fn) fn(a, e);
+  if (innerWidth <= 820 && S.specOpen && a.closest('#specbody') && ['goto', 'goto-hit', 'add-blk', 'add-gen'].includes(a.dataset.act)) ACTIONS['spec-close']();
 });
 document.addEventListener('input', e => {
   const t = e.target, d = t.dataset || {};
   if (d.rte) { setRte(d.rte, t.innerHTML); return; }
   if (t.id === 'q') { S.query = t.value; S.hitIdx = 0; S.lastHit = -1; renderPage(); return; }
   if (d.bindLq !== undefined) { S.listQuery = t.value; refreshClients(); return; }
+  if (d.bindSp) { const [pid, prm] = d.bindSp.split('|'), r = findPolicy(pid); if (!r || !S.edit) return; const def = optOf(smartT(r.p), r.p.smart.optionId).params.find(x => x.id === prm), raw = t.value.trim();
+    setSmart(r.p, sel => { sel.params[prm] = def.type === 'integer' ? (raw === '' ? null : Number(raw)) : raw; }); refreshSmart(r.p); return; }
+  if (d.bindSn) { const r = findPolicy(d.bindSn); if (r && r.p.smart) r.p.smart.note = t.value; return; }
   if (d.bind) { const f = findField(d.bind); if (f) { f.value = t.value; if (t.value.trim()) f.replace = false; } return; }
   if (d.bindLabel) { const f = findField(d.bindLabel); if (f) f.label = t.value; return; }
   if (d.bindPtitle) { const r = findPolicy(d.bindPtitle); if (r) { r.p.title = t.value; r.p.copied = false; syncOutline(); } return; }
@@ -3308,9 +3709,12 @@ document.addEventListener('input', e => {
 document.addEventListener('change', e => {
   const t = e.target, d = t.dataset || {};
   if (d.img !== undefined && t.files && t.files[0]) { const file = t.files[0]; if (file.size > 2.5e6) { toast('Choose an image under 2.5 MB', { icon:'error' }); return; } const r = new FileReader(); r.onload = () => { const o = imgObj(d.img); o.src = r.result; if (!o.alt) o.alt = file.name.replace(/\.[^.]+$/, ''); commit(); renderPage(); renderDock(); }; r.readAsDataURL(file); return; }
-  if (S.edit && (d.bind || d.bindCell || d.bindLabel || d.bindPtitle || d.bindPdesc || d.bindStitle || d.bindImg || d.bindCol || d.bindXd)) { commit(); renderDock(); return; }
+  if (S.edit && (d.bind || d.bindCell || d.bindLabel || d.bindPtitle || d.bindPdesc || d.bindStitle || d.bindImg || d.bindCol || d.bindXd || d.bindSp || d.bindSn)) { commit(); renderDock(); return; }
   if (d.rteImg !== undefined && t.files && t.files[0]) { const file = t.files[0], root = t.closest('.rte'), area = root.querySelector('.rte__area'); if (file.size > 2.5e6) { toast('Choose an image under 2.5 MB', { icon:'error', state:'' }); return; } const r = new FileReader(); r.onload = () => { restoreRange(area); document.execCommand('insertImage', false, r.result); area.dispatchEvent(new Event('input', { bubbles:true })); commit(); renderDock(); }; r.readAsDataURL(file); t.value = ''; return; }
   if (d.tpDep !== undefined) { if (t.value) { S.drawer.draft.req.push(t.value); renderDrawer(); } return; }
+  if (d.spOpt) { switchSmart(d.spOpt, t.value); return; }
+  if (d.spMulti) { const [pid, prm, cid] = d.spMulti.split('|'), r = findPolicy(pid); if (!r || !S.edit) return;
+    setSmart(r.p, sel => { const cur = sel.params[prm] || []; sel.params[prm] = t.checked ? [...new Set([...cur, cid])] : cur.filter(x => x !== cid); }); refreshSmart(r.p); commit(); renderDock(); return; }
   if (d.mChk) { S.modal[d.mChk] = t.checked; return; }
   if (d.bindFrom !== undefined) { S.blockFrom = t.value; renderPage(); return; }
   if (d.bindM === 'kind') { S.modal.kind = t.value; renderOverlay(); setTimeout(() => $('#m-kind') && $('#m-kind').focus(), 0); return; }
@@ -3414,7 +3818,8 @@ document.addEventListener('focusin', e => { const el = e.target.closest && e.tar
 window.addEventListener('hashchange', applyHash);
 narrow.addEventListener('change', () => render());
 window.addEventListener('beforeunload', e => { if (dirty()) { e.preventDefault(); e.returnValue = ''; } });
-new ResizeObserver(() => { document.documentElement.style.setProperty('--header-h', $('.ems-app-header').offsetHeight + 'px'); layoutHeader(); if (S.drawer) document.documentElement.style.setProperty('--drawer-w', drawerW(S.drawer.type) + 'px'); }).observe($('.ems-app-header'));
+new ResizeObserver(() => { document.documentElement.style.setProperty('--header-h', hdrBottom() - $('#wrapper').getBoundingClientRect().top + 'px'); layoutHeader(); if (S.drawer) document.documentElement.style.setProperty('--drawer-w', drawerW(S.drawer.type) + 'px'); }).observe($('.ems-app-header'));
+new ResizeObserver(() => document.documentElement.style.setProperty('--header-h', hdrBottom() - $('#wrapper').getBoundingClientRect().top + 'px')).observe($('#header'));
 window.addEventListener('resize', () => { layoutHeader(); if (S.drawer) document.documentElement.style.setProperty('--drawer-w', drawerW(S.drawer.type) + 'px'); });
 render();
 if (location.hash.startsWith('#/clients')) applyHash();
